@@ -112,12 +112,14 @@ export function extractValidCitations(
 ): string[] {
   const allowed = new Set(allowedIds);
   const found = new Set<string>();
-  const regex = /\[([a-z]+:[a-z0-9-]+)\]/gi;
+  const regex = /\[([a-z]+:[a-z0-9-]+(?:\s*,\s*[a-z]+:[a-z0-9-]+)*)\]/gi;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(answerText)) !== null) {
-    const id = match[1].toLowerCase();
-    if (allowed.has(id)) {
-      found.add(id);
+    for (const part of match[1].split(",")) {
+      const id = part.trim().toLowerCase();
+      if (allowed.has(id)) {
+        found.add(id);
+      }
     }
   }
   return Array.from(found);

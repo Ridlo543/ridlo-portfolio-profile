@@ -15,9 +15,14 @@ function isSafeHref(url: string): boolean {
   return /^(https?:\/\/|mailto:|\/)/i.test(url);
 }
 
+interface IndexedSource {
+  source: SourceSummary;
+  index: number;
+}
+
 function renderInline(
   text: string,
-  sourceMap: Map<string, SourceSummary>,
+  sourceMap: Map<string, IndexedSource>,
   onSelectSource: (source: SourceSummary) => void,
   keyPrefix: string,
   depth = 0,
@@ -80,23 +85,28 @@ function renderInline(
         </code>,
       );
     } else if (token.startsWith("[") && token.endsWith("]")) {
-      const ids = token
-        .slice(1, -1)
-        .split(",")
-        .map((part) => part.trim().toLowerCase())
-        .filter(Boolean);
+      const ids = Array.from(
+        new Set(
+          token
+            .slice(1, -1)
+            .split(",")
+            .map((part) => part.trim().toLowerCase())
+            .filter(Boolean),
+        ),
+      );
       ids.forEach((id, idIdx) => {
-        const source = sourceMap.get(id);
-        if (source) {
+        const entry = sourceMap.get(id);
+        if (entry) {
           nodes.push(
             <button
               key={`${key}-${idIdx}`}
               type="button"
-              onClick={() => onSelectSource(source)}
-              title={source.title}
-              className="mx-0.5 inline-flex items-center gap-1 rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] px-1.5 py-0.5 font-mono text-[0.72em] font-medium text-[var(--app-accent)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop-text)] transition-colors cursor-pointer align-baseline"
+              onClick={() => onSelectSource(entry.source)}
+              title={entry.source.title}
+              aria-label={`${entry.index}: ${entry.source.title}`}
+              className="mx-0.5 inline-flex items-center justify-center rounded-[5px] border border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] px-1.5 py-0.2 text-[0.72em] font-semibold text-[var(--app-accent)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop-text)] transition-colors cursor-pointer align-baseline tabular-nums"
             >
-              <span>{id}</span>
+              <span>{entry.index}</span>
             </button>,
           );
         }
@@ -140,10 +150,10 @@ export function MarkdownMessage({
   onSelectSource,
   streaming = false,
 }: MarkdownMessageProps) {
-  const sourceMap = new Map<string, SourceSummary>();
-  for (const s of sources) {
-    sourceMap.set(s.id.toLowerCase(), s);
-  }
+  const sourceMap = new Map<string, IndexedSource>();
+  sources.forEach((s, idx) => {
+    sourceMap.set(s.id.toLowerCase(), { source: s, index: idx + 1 });
+  });
 
   const lines = content.split(/\r?\n/);
   const blocks: React.ReactNode[] = [];

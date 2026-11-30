@@ -7,6 +7,7 @@ import {
   normalizeModelName,
 } from "../src/lib/rag/chatHandler";
 import { resetMemoryRateLimitsForTest } from "../src/lib/rag/rateLimit";
+import { extractValidCitations } from "../src/lib/rag/prompt";
 
 const MetaEventSchema = z.object({
   inScope: z.boolean(),
@@ -413,5 +414,17 @@ describe("Chat API Contract & Security", () => {
     expect(res.status).toBe(200);
     const events = parseSseEvents(await res.text());
     expect(events.some((e) => e.event === "done")).toBe(true);
+  });
+
+  it("extracts single and comma-separated citations in order while filtering unknown IDs", () => {
+    const citations = extractValidCitations(
+      "Graduated from UNS [edu:uns-informatics, cert:work-ta-letters] and built AinyStudy [proj:ainystudy, fake:chunk].",
+      ["edu:uns-informatics", "cert:work-ta-letters", "proj:ainystudy"],
+    );
+    expect(citations).toEqual([
+      "edu:uns-informatics",
+      "cert:work-ta-letters",
+      "proj:ainystudy",
+    ]);
   });
 });
