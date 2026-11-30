@@ -8,7 +8,7 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   output: "static",
   adapter: vercel({
-    maxDuration: 30,
+    maxDuration: 60,
   }),
   devToolbar: {
     enabled: false,

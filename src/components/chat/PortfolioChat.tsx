@@ -504,7 +504,7 @@ export default function PortfolioChat() {
         aria-label={copy.triggerAria}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[14px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[#110f29] font-bold text-sm shadow-[4px_4px_0_var(--app-shade)] hover:shadow-[5px_5px_0_var(--app-shade)] active:scale-[0.97] transition-transform cursor-pointer"
+        className="lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[14px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[var(--app-on-pop)] font-bold text-sm shadow-[4px_4px_0_var(--app-shade)] hover:shadow-[5px_5px_0_var(--app-shade)] active:scale-[0.97] transition-transform cursor-pointer"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         <span>{copy.triggerLabel}</span>
@@ -570,7 +570,7 @@ export default function PortfolioChat() {
                 el.scrollHeight - el.scrollTop - el.clientHeight;
               userScrolledUpRef.current = distanceFromBottom > 80;
             }}
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[var(--app-bg)]/40"
+            className="chat-scroll-fade flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[var(--app-bg)]/40"
             aria-live="polite"
           >
             {messages.length === 0 ? (
@@ -641,6 +641,29 @@ export default function PortfolioChat() {
                     ? rawSources.slice(0, 3)
                     : rawSources;
                 })();
+                const errorActions = (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {lastFailedPrompt ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void sendPrompt(lastFailedPrompt, {
+                            reuseLastUser: true,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
+                      >
+                        {copy.retryLabel}
+                      </button>
+                    ) : null}
+                    <a
+                      href="mailto:ridloabdullahulinnuha543@gmail.com"
+                      className="inline-flex items-center min-h-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
+                    >
+                      <span>{copy.emailLabel}</span>
+                    </a>
+                  </div>
+                );
 
                 return (
                   <div key={turn.id} className="space-y-2">
@@ -663,42 +686,32 @@ export default function PortfolioChat() {
                         </span>
                       ) : null}
 
-                      {turn.error ? (
+                      {visibleText ? (
+                        <div className="space-y-2">
+                          <MarkdownMessage
+                            content={visibleText}
+                            sources={displaySources}
+                            streaming={isTyping}
+                            onSelectSource={(src) =>
+                              navigatePortfolioToSource(src, closeDrawer)
+                            }
+                          />
+                          {turn.error ? (
+                            <div className="space-y-2 border-t border-[var(--app-border)] pt-2">
+                              <p className="text-xs font-medium text-[var(--app-pop-text)] leading-relaxed">
+                                {turn.error}
+                              </p>
+                              {errorActions}
+                            </div>
+                          ) : null}
+                        </div>
+                      ) : turn.error ? (
                         <div className="space-y-2.5">
                           <p className="text-sm text-[var(--app-pop-text)] font-medium leading-relaxed">
                             {turn.error}
                           </p>
-                          <div className="flex flex-wrap items-center gap-2">
-                            {lastFailedPrompt ? (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void sendPrompt(lastFailedPrompt, {
-                                    reuseLastUser: true,
-                                  })
-                                }
-                                className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
-                              >
-                                {copy.retryLabel}
-                              </button>
-                            ) : null}
-                            <a
-                              href="mailto:ridloabdullahulinnuha543@gmail.com"
-                              className="inline-flex items-center min-h-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
-                            >
-                              <span>{copy.emailLabel}</span>
-                            </a>
-                          </div>
+                          {errorActions}
                         </div>
-                      ) : visibleText ? (
-                        <MarkdownMessage
-                          content={visibleText}
-                          sources={displaySources}
-                          streaming={isTyping}
-                          onSelectSource={(src) =>
-                            navigatePortfolioToSource(src, closeDrawer)
-                          }
-                        />
                       ) : (
                         <div className="space-y-2 py-1" role="status">
                           <div className="flex items-center gap-2.5">
@@ -827,7 +840,7 @@ export default function PortfolioChat() {
                   }
                 }}
                 placeholder={copy.inputPlaceholder}
-                className="flex-1 resize-none rounded-[12px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
+                className="flex-1 resize-none rounded-[12px] border-[1.5px] border-[var(--app-field-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
               />
               {isStreaming ? (
                 <button
@@ -845,7 +858,7 @@ export default function PortfolioChat() {
                   disabled={input.trim().length === 0}
                   aria-label={copy.sendLabel}
                   title={copy.sendLabel}
-                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[#110f29] shadow-[3px_3px_0_var(--app-shade)] hover:shadow-[4px_4px_0_var(--app-shade)] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed active:scale-[0.97] transition-transform cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[var(--app-on-pop)] shadow-[3px_3px_0_var(--app-shade)] hover:shadow-[4px_4px_0_var(--app-shade)] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed active:scale-[0.97] transition-transform cursor-pointer shrink-0"
                 >
                   <SendHorizontal className="h-4 w-4" aria-hidden="true" />
                 </button>

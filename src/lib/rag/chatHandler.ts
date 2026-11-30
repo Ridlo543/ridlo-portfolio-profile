@@ -27,6 +27,8 @@ export interface ChatRuntimeConfig {
   rateLimitMax?: number;
   rateLimitWindowSeconds?: number;
   allowedOrigins?: string[];
+  upstreamTimeoutMs?: number;
+  streamStallTimeoutMs?: number;
   fetchImpl?: typeof fetch;
 }
 
@@ -335,8 +337,20 @@ export async function handleChatPost(
   const systemPrompt = buildSystemPrompt(lang, retrieval.chunks, lengthMode);
   const fetchFn = config.fetchImpl ?? fetch;
 
+  const headerTimeoutMs = config.upstreamTimeoutMs ?? 25_000;
+  const stallTimeoutMs = config.streamStallTimeoutMs ?? 20_000;
   const upstreamController = new AbortController();
-  const timeoutId = setTimeout(() => upstreamController.abort(), 25_000);
+  let timedOutStage: "headers" | "stream" | null = null;
+  let headerTimer: ReturnType<typeof setTimeout> | null = setTimeout(() => {
+    timedOutStage = "headers";
+    upstreamController.abort();
+  }, headerTimeoutMs);
+  const clearHeaderTimer = () => {
+    if (headerTimer) {
+      clearTimeout(headerTimer);
+      headerTimer = null;
+    }
+  };
   const onClientAbort = () => upstreamController.abort();
   request.signal?.addEventListener("abort", onClientAbort, { once: true });
 
@@ -361,22 +375,30 @@ export async function handleChatPost(
       signal: upstreamController.signal,
     });
   } catch {
-    clearTimeout(timeoutId);
+    clearHeaderTimer();
     request.signal?.removeEventListener("abort", onClientAbort);
+    const timedOut = timedOutStage === "headers";
     return jsonError(
       504,
-      "UPSTREAM_UNREACHABLE",
-      lang === "en"
-        ? "Assistant service timed out. Please try again."
-        : lang === "ja"
-          ? "アシスタントへの接続がタイムアウトしました。もう一度お試しください。"
-          : "Koneksi ke layanan asisten timeout. Silakan coba lagi.",
+      timedOut ? "UPSTREAM_TIMEOUT" : "UPSTREAM_UNREACHABLE",
+      timedOut
+        ? lang === "en"
+          ? "Assistant service did not respond in time. Please try again."
+          : lang === "ja"
+            ? "アシスタントが時間内に応答しませんでした。もう一度お試しください。"
+            : "Layanan asisten tidak merespons tepat waktu. Silakan coba lagi."
+        : lang === "en"
+          ? "Assistant service is unreachable. Please try again."
+          : lang === "ja"
+            ? "アシスタントに接続できませんでした。もう一度お試しください。"
+            : "Layanan asisten tidak dapat dihubungi. Silakan coba lagi.",
       rateHeaders,
     );
   }
 
+  clearHeaderTimer();
+
   if (!upstreamResponse.ok || !upstreamResponse.body) {
-    clearTimeout(timeoutId);
     request.signal?.removeEventListener("abort", onClientAbort);
     return jsonError(
       502,
@@ -395,6 +417,13 @@ export async function handleChatPost(
   const decoder = new TextDecoder();
 
   let cancelled = false;
+  let stallTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearStallTimer = () => {
+    if (stallTimer) {
+      clearTimeout(stallTimer);
+      stallTimer = null;
+    }
+  };
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       controller.enqueue(formatSseEvent("meta", metaPayload));
@@ -403,6 +432,14 @@ export async function handleChatPost(
       let fullText = "";
       let usage: ChatStreamDoneEvent["usage"] | undefined;
       let blockedBySecurity = false;
+
+      const armStallTimer = () => {
+        clearStallTimer();
+        stallTimer = setTimeout(() => {
+          timedOutStage = "stream";
+          upstreamController.abort();
+        }, stallTimeoutMs);
+      };
 
       const processUpstreamLine = (rawLine: string) => {
         if (cancelled || blockedBySecurity) return;
@@ -461,10 +498,12 @@ export async function handleChatPost(
       };
 
       try {
+        armStallTimer();
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
 
+          armStallTimer();
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split(/\r?\n/);
           buffer = lines.pop() ?? "";
@@ -495,12 +534,18 @@ export async function handleChatPost(
         }
       } catch {
         if (!cancelled && !blockedBySecurity) {
+          const stalled = timedOutStage === "stream";
           try {
             controller.enqueue(
               formatSseEvent("error", {
-                code: "STREAM_INTERRUPTED",
-                message:
-                  lang === "en"
+                code: stalled ? "UPSTREAM_TIMEOUT" : "STREAM_INTERRUPTED",
+                message: stalled
+                  ? lang === "en"
+                    ? "The answer took too long to finish. Please try again."
+                    : lang === "ja"
+                      ? "回答の生成に時間がかかりすぎました。もう一度お試しください。"
+                      : "Jawaban terlalu lama selesai. Silakan coba lagi."
+                  : lang === "en"
                     ? "Response stream was interrupted."
                     : lang === "ja"
                       ? "応答ストリームが中断されました。"
@@ -512,7 +557,7 @@ export async function handleChatPost(
           }
         }
       } finally {
-        clearTimeout(timeoutId);
+        clearStallTimer();
         request.signal?.removeEventListener("abort", onClientAbort);
         reader.releaseLock();
         try {
@@ -524,7 +569,7 @@ export async function handleChatPost(
     },
     cancel() {
       cancelled = true;
-      clearTimeout(timeoutId);
+      clearStallTimer();
       request.signal?.removeEventListener("abort", onClientAbort);
       upstreamController.abort();
     },
