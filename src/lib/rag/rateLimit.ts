@@ -60,10 +60,11 @@ export async function checkChatRateLimit(
     try {
       const redis = getRedisClient(config.redisUrl, config.redisToken);
       const count = await redis.incr(key);
-      if (count === 1) {
+      let ttl = await redis.ttl(key);
+      if (count === 1 || ttl < 0) {
         await redis.expire(key, windowSeconds);
+        ttl = windowSeconds;
       }
-      const ttl = await redis.ttl(key);
       const resetSeconds = ttl > 0 ? ttl : windowSeconds;
       return {
         allowed: count <= limit,

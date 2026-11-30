@@ -112,6 +112,9 @@ function containsSensitiveLeak(text: string, apiKey?: string): boolean {
   if (apiKey && apiKey.length >= 8 && text.includes(apiKey)) return true;
   if (/\b(KV_REST_API_TOKEN|UPSTASH_REDIS_REST_TOKEN)\b/.test(text)) return true;
   if (/<\/?retrieved_context>/i.test(text)) return true;
+  if (/\b(STRICT GROUNDING RULES|RESPONSE LENGTH MODE|PORTFOLIO ASSISTANT IDENTITY)\b/.test(text)) {
+    return true;
+  }
   return false;
 }
 
@@ -391,6 +394,7 @@ export async function handleChatPost(
   const reader = upstreamResponse.body.getReader();
   const decoder = new TextDecoder();
 
+  let cancelled = false;
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       controller.enqueue(formatSseEvent("meta", metaPayload));
@@ -398,6 +402,63 @@ export async function handleChatPost(
       let buffer = "";
       let fullText = "";
       let usage: ChatStreamDoneEvent["usage"] | undefined;
+      let blockedBySecurity = false;
+
+      const processUpstreamLine = (rawLine: string) => {
+        if (cancelled || blockedBySecurity) return;
+        const line = rawLine.trim();
+        if (!line || !line.startsWith("data:")) return;
+        const payload = line.slice(5).trim();
+        if (payload === "[DONE]") return;
+
+        try {
+          const parsedChunk = JSON.parse(payload) as {
+            choices?: Array<{ delta?: { content?: string | null } }>;
+            usage?: {
+              prompt_tokens?: number;
+              completion_tokens?: number;
+              total_tokens?: number;
+            };
+          };
+
+          const deltaText = parsedChunk.choices?.[0]?.delta?.content;
+          if (typeof deltaText === "string" && deltaText.length > 0) {
+            const candidateFull = fullText + deltaText;
+            if (containsSensitiveLeak(candidateFull, apiKey)) {
+              blockedBySecurity = true;
+              upstreamController.abort();
+              controller.enqueue(
+                formatSseEvent("error", {
+                  code: "SECURITY_FILTERED",
+                  message:
+                    lang === "en"
+                      ? "Response blocked by security filter."
+                      : lang === "ja"
+                        ? "セキュリティフィルターにより応答がブロックされました。"
+                        : "Respons diblokir oleh filter keamanan.",
+                } satisfies ChatStreamErrorEvent),
+              );
+              return;
+            }
+            fullText = candidateFull;
+            controller.enqueue(
+              formatSseEvent("delta", {
+                text: deltaText,
+              } satisfies ChatStreamDeltaEvent),
+            );
+          }
+
+          if (parsedChunk.usage) {
+            usage = {
+              promptTokens: parsedChunk.usage.prompt_tokens,
+              completionTokens: parsedChunk.usage.completion_tokens,
+              totalTokens: parsedChunk.usage.total_tokens,
+            };
+          }
+        } catch {
+          // Ignore malformed partial SSE lines
+        }
+      };
 
       try {
         while (true) {
@@ -409,88 +470,60 @@ export async function handleChatPost(
           buffer = lines.pop() ?? "";
 
           for (const rawLine of lines) {
-            const line = rawLine.trim();
-            if (!line || !line.startsWith("data:")) continue;
-            const payload = line.slice(5).trim();
-            if (payload === "[DONE]") continue;
+            processUpstreamLine(rawLine);
+            if (blockedBySecurity || cancelled) break;
+          }
+          if (blockedBySecurity || cancelled) break;
+        }
 
-            try {
-              const parsedChunk = JSON.parse(payload) as {
-                choices?: Array<{ delta?: { content?: string | null } }>;
-                usage?: {
-                  prompt_tokens?: number;
-                  completion_tokens?: number;
-                  total_tokens?: number;
-                };
-              };
-
-              const deltaText = parsedChunk.choices?.[0]?.delta?.content;
-              if (typeof deltaText === "string" && deltaText.length > 0) {
-                const candidateFull = fullText + deltaText;
-                if (containsSensitiveLeak(candidateFull, apiKey)) {
-                  upstreamController.abort();
-                  controller.enqueue(
-                    formatSseEvent("error", {
-                      code: "SECURITY_FILTERED",
-                      message:
-                        lang === "en"
-                          ? "Response blocked by security filter."
-                          : lang === "ja"
-                            ? "セキュリティフィルターにより応答がブロックされました。"
-                            : "Respons diblokir oleh filter keamanan.",
-                    } satisfies ChatStreamErrorEvent),
-                  );
-                  return;
-                }
-                fullText = candidateFull;
-                controller.enqueue(
-                  formatSseEvent("delta", {
-                    text: deltaText,
-                  } satisfies ChatStreamDeltaEvent),
-                );
-              }
-
-              if (parsedChunk.usage) {
-                usage = {
-                  promptTokens: parsedChunk.usage.prompt_tokens,
-                  completionTokens: parsedChunk.usage.completion_tokens,
-                  totalTokens: parsedChunk.usage.total_tokens,
-                };
-              }
-            } catch {
-              // Ignore malformed partial SSE lines
-            }
+        if (!blockedBySecurity && !cancelled) {
+          buffer += decoder.decode();
+          if (buffer.trim()) {
+            processUpstreamLine(buffer);
           }
         }
 
-        const citations = extractValidCitations(fullText, allowedIds);
-        controller.enqueue(
-          formatSseEvent("done", {
-            citations,
-            totalMs: Number((performance.now() - startedAt).toFixed(1)),
-            ...(usage ? { usage } : {}),
-          } satisfies ChatStreamDoneEvent),
-        );
+        if (!blockedBySecurity && !cancelled) {
+          const citations = extractValidCitations(fullText, allowedIds);
+          controller.enqueue(
+            formatSseEvent("done", {
+              citations,
+              totalMs: Number((performance.now() - startedAt).toFixed(1)),
+              ...(usage ? { usage } : {}),
+            } satisfies ChatStreamDoneEvent),
+          );
+        }
       } catch {
-        controller.enqueue(
-          formatSseEvent("error", {
-            code: "STREAM_INTERRUPTED",
-            message:
-              lang === "en"
-                ? "Response stream was interrupted."
-                : lang === "ja"
-                  ? "応答ストリームが中断されました。"
-                  : "Aliran jawaban terputus.",
-          } satisfies ChatStreamErrorEvent),
-        );
+        if (!cancelled && !blockedBySecurity) {
+          try {
+            controller.enqueue(
+              formatSseEvent("error", {
+                code: "STREAM_INTERRUPTED",
+                message:
+                  lang === "en"
+                    ? "Response stream was interrupted."
+                    : lang === "ja"
+                      ? "応答ストリームが中断されました。"
+                      : "Aliran jawaban terputus.",
+              } satisfies ChatStreamErrorEvent),
+            );
+          } catch {
+            // Stream already closed
+          }
+        }
       } finally {
         clearTimeout(timeoutId);
         request.signal?.removeEventListener("abort", onClientAbort);
         reader.releaseLock();
-        controller.close();
+        try {
+          controller.close();
+        } catch {
+          // Stream already closed or cancelled
+        }
       }
     },
     cancel() {
+      cancelled = true;
       clearTimeout(timeoutId);
       request.signal?.removeEventListener("abort", onClientAbort);
       upstreamController.abort();

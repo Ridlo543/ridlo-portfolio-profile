@@ -114,6 +114,7 @@ export default function PortfolioChat() {
   const abortRef = useRef<AbortController | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const skipReturnFocusRef = useRef(false);
+  const activePromptRef = useRef<string | null>(null);
   const copy = CHAT_COPY[lang];
 
   useEffect(() => {
@@ -128,13 +129,14 @@ export default function PortfolioChat() {
     return () => observer.disconnect();
   }, []);
 
+  const hasPendingReveal = messages.some(
+    (m) =>
+      m.role === "assistant" &&
+      (m.displayedContent?.length ?? 0) < m.content.length,
+  );
+
   // Smooth character-drain typing animation while streaming
   useEffect(() => {
-    const hasPendingReveal = messages.some(
-      (m) =>
-        m.role === "assistant" &&
-        (m.displayedContent?.length ?? 0) < m.content.length,
-    );
     if (!hasPendingReveal) return;
 
     if (prefersReducedMotion()) {
@@ -155,7 +157,6 @@ export default function PortfolioChat() {
     const tick = (now: number) => {
       const dt = Math.min(64, Math.max(8, now - lastTime));
       lastTime = now;
-      let stillPending = false;
 
       setMessages((prev) =>
         prev.map((m) => {
@@ -167,19 +168,16 @@ export default function PortfolioChat() {
           const charsPerMs = m.streaming ? 0.24 : 0.65;
           const step = Math.max(2, Math.ceil(dt * charsPerMs + backlog * 0.08));
           const nextLen = Math.min(m.content.length, shownLen + step);
-          if (nextLen < m.content.length) stillPending = true;
           return { ...m, displayedContent: m.content.slice(0, nextLen) };
         }),
       );
 
-      if (stillPending) {
-        rafId = requestAnimationFrame(tick);
-      }
+      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [messages]);
+  }, [hasPendingReveal]);
 
   const openDrawer = useCallback((triggerEl?: HTMLElement | null) => {
     returnFocusRef.current =
@@ -274,20 +272,28 @@ export default function PortfolioChat() {
     abortRef.current?.abort();
     abortRef.current = null;
     setIsStreaming(false);
+    let stoppedBeforeText = false;
     setMessages((prev) =>
-      prev.map((m) =>
-        m.streaming
-          ? { ...m, streaming: false, displayedContent: m.content }
-          : m,
-      ),
+      prev.map((m) => {
+        if (!m.streaming) return m;
+        if (m.content.trim().length === 0) {
+          stoppedBeforeText = true;
+          return { ...m, streaming: false, error: copy.stoppedMessage };
+        }
+        return { ...m, streaming: false, displayedContent: m.content };
+      }),
     );
-  }, []);
+    if (stoppedBeforeText && activePromptRef.current) {
+      setLastFailedPrompt(activePromptRef.current);
+    }
+  }, [copy.stoppedMessage]);
 
   const sendPrompt = useCallback(
     async (rawPrompt: string, options: { reuseLastUser?: boolean } = {}) => {
       const prompt = rawPrompt.trim();
       if (!prompt || isStreaming) return;
 
+      activePromptRef.current = prompt;
       setLastFailedPrompt(null);
       userScrolledUpRef.current = false;
       const userTurnId = `u-${Date.now()}`;
@@ -376,7 +382,7 @@ export default function PortfolioChat() {
 
           let eventName = "message";
           const dataLines: string[] = [];
-          for (const line of trimmed.split("\n")) {
+          for (const line of trimmed.split(/\r?\n/)) {
             if (line.startsWith("event:")) eventName = line.slice(6).trim();
             if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
           }
@@ -440,12 +446,13 @@ export default function PortfolioChat() {
           if (done) break;
 
           buffer += decoder.decode(value, { stream: true });
-          const blocks = buffer.split("\n\n");
+          const blocks = buffer.split(/\r?\n\r?\n/);
           buffer = blocks.pop() ?? "";
           for (const block of blocks) {
             processSseBlock(block);
           }
         }
+        buffer += decoder.decode();
         if (buffer.trim()) {
           processSseBlock(buffer);
         }

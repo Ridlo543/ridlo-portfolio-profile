@@ -9,10 +9,10 @@ interface MarkdownMessageProps {
 }
 
 const INLINE_TOKEN_RE =
-  /(\[[^\]\n]+\]\((?:https?:\/\/|mailto:|\/)[^)\s]+\)|\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[a-z]+:[a-z0-9-]+(?:\s*,\s*[a-z]+:[a-z0-9-]+)*\]|(?:https?:\/\/|mailto:)[^\s)]+)/gi;
+  /(\[[^\]\n]+\]\((?:https?:\/\/|mailto:|\/(?!\/))[^)\s]*\)|\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[a-z]+:[a-z0-9-]+(?:\s*,\s*[a-z]+:[a-z0-9-]+)*\]|(?:https?:\/\/|mailto:)[^\s)]+)/gi;
 
 function isSafeHref(url: string): boolean {
-  return /^(https?:\/\/|mailto:|\/)/i.test(url);
+  return /^(https?:\/\/|mailto:|\/(?!\/))/i.test(url);
 }
 
 interface IndexedSource {
