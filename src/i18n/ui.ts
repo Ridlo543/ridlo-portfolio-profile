@@ -111,6 +111,7 @@ export const ui = {
     "intro.shortLocation": "Surakarta, UTC+7",
     "nav.ariaLabel": "Bagian",
     "lightbox.ariaLabel": "Screenshot",
+    "chat.trigger": "Tanya Asisten",
   },
   en: {
     // Top Bar & Identity
@@ -214,6 +215,7 @@ export const ui = {
     "intro.shortLocation": "Surakarta, UTC+7",
     "nav.ariaLabel": "Sections",
     "lightbox.ariaLabel": "Screenshot",
+    "chat.trigger": "Ask Assistant",
   },
   ja: {
     // Top Bar & Identity
@@ -317,6 +319,7 @@ export const ui = {
     "intro.shortLocation": "スラカルタ (UTC+7)",
     "nav.ariaLabel": "セクション",
     "lightbox.ariaLabel": "スクリーンショット",
+    "chat.trigger": "AIに質問",
   },
 } as const;
 

@@ -11,6 +11,7 @@ import ProjectCard from "../components/home/ProjectCard.astro";
 import CertCard from "../components/home/CertCard.astro";
 import CloseButton from "../components/home/CloseButton.astro";
 import MiniShinobi from "../components/MiniShinobi.astro";
+import PortfolioChat from "../components/chat/PortfolioChat";
 
 const t = ui[defaultLang];
 const lang = defaultLang;
@@ -124,7 +125,7 @@ const metrics = [
   title="Ridlo Abdullah Ulinnuha - Software Engineer"
   description="Software engineer for web, machine learning and automation. 241+ merged pull requests on Neo Edukasi, a tutoring platform with 20,000+ registered users; AinyStudy, a RAG tutor; and thesis research on latent watermarks."
 >
-  <main class="w-full max-w-7xl mx-auto p-4 sm:p-6 lg:px-8 lg:py-5 [@media(min-height:760px)]:lg:py-7 lg:h-screen lg:overflow-hidden relative z-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+  <main class="w-full max-w-7xl mx-auto p-4 pb-20 sm:p-6 sm:pb-20 lg:px-8 lg:py-5 [@media(min-height:760px)]:lg:py-7 lg:h-screen lg:overflow-hidden relative z-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
     <aside class="min-w-0 lg:col-span-5 flex flex-col gap-3 [@media(min-height:760px)]:gap-5 lg:overflow-y-auto lg:pr-2">
       <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[var(--app-border)] shrink-0">
         <p class="min-w-0 inline-flex items-center gap-2 text-xs text-[var(--app-text-muted)]">
@@ -200,23 +201,36 @@ const metrics = [
     </aside>
 
     <section class="sakuga-panel min-w-0 lg:col-span-7 flex flex-col h-full bg-[var(--app-surface)]/95 backdrop-blur-md p-4 sm:p-5 lg:overflow-hidden relative">
-      <nav class="relative flex items-center gap-5 border-b-[1.5px] border-[var(--app-border)] text-sm shrink-0 overflow-x-auto overflow-y-hidden" data-tab-nav data-i18n-aria="nav.ariaLabel" aria-label={t["nav.ariaLabel"]}>
-        <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-[var(--app-pop)]"></span>
-        <button type="button" data-tab-btn="projects" aria-pressed="true" class={`${tabBase} font-bold text-[var(--app-text)]`}>
-          <span data-i18n="nav.projects">{t["nav.projects"]}</span>
-          <span class="font-mono text-xs text-[var(--app-pop)]">{bilingualProjects.length}</span>
+      <div class="flex items-center justify-between gap-3 border-b-[1.5px] border-[var(--app-border)] shrink-0">
+        <nav class="relative flex items-center gap-5 text-sm overflow-x-auto overflow-y-hidden" data-tab-nav data-i18n-aria="nav.ariaLabel" aria-label={t["nav.ariaLabel"]}>
+          <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-[var(--app-pop)]"></span>
+          <button type="button" data-tab-btn="projects" aria-pressed="true" class={`${tabBase} font-bold text-[var(--app-text)]`}>
+            <span data-i18n="nav.projects">{t["nav.projects"]}</span>
+            <span class="font-mono text-xs text-[var(--app-pop)]">{bilingualProjects.length}</span>
+          </button>
+          <button type="button" data-tab-btn="experience" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
+            <span data-i18n="nav.experience">{t["nav.experience"]}</span>
+          </button>
+          <button type="button" data-tab-btn="credentials" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
+            <span data-i18n="nav.credentials">{t["nav.credentials"]}</span>
+            <span class="font-mono text-xs text-[var(--app-text-soft)]">{certificates.length}</span>
+          </button>
+          <button type="button" data-tab-btn="stack" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
+            <span data-i18n="nav.skills">{t["nav.skills"]}</span>
+          </button>
+        </nav>
+        <button
+          id="btn-open-chat-desktop"
+          type="button"
+          data-sakuga-btn="secondary"
+          aria-haspopup="dialog"
+          class="hidden lg:inline-flex items-center gap-2 shrink-0 mb-1.5 px-3 py-1.5 min-h-[40px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface-raised)] hover:border-[var(--app-pop)] text-xs font-semibold text-[var(--app-text)] transition-colors cursor-pointer"
+        >
+          <span class="h-2 w-2 rounded-full bg-[var(--app-pop)]" aria-hidden="true"></span>
+          <span data-i18n="chat.trigger">{t["chat.trigger"]}</span>
+          <kbd class="font-mono text-[0.65rem] text-[var(--app-text-muted)] border border-[var(--app-border)] rounded px-1 bg-[var(--app-surface)]">Ctrl K</kbd>
         </button>
-        <button type="button" data-tab-btn="experience" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-          <span data-i18n="nav.experience">{t["nav.experience"]}</span>
-        </button>
-        <button type="button" data-tab-btn="credentials" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-          <span data-i18n="nav.credentials">{t["nav.credentials"]}</span>
-          <span class="font-mono text-xs text-[var(--app-text-soft)]">{certificates.length}</span>
-        </button>
-        <button type="button" data-tab-btn="stack" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-          <span data-i18n="nav.skills">{t["nav.skills"]}</span>
-        </button>
-      </nav>
+      </div>
 
       <div class="flex-1 lg:overflow-y-auto mt-4 pr-1.5">
         <div id="tab-panel-projects" class="space-y-3">
@@ -355,6 +369,7 @@ const metrics = [
       </div>
     </div>
   </dialog>
+  <PortfolioChat client:idle />
 
   <script>
     import {
@@ -498,6 +513,15 @@ const metrics = [
           if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open");
           if (dialog === lightbox) returnFocus?.focus();
         });
+      });
+      const chatDesktopBtn = document.getElementById("btn-open-chat-desktop");
+      chatDesktopBtn?.addEventListener("click", () => {
+        if (document.documentElement.dataset.chatReady !== "1") {
+          document.documentElement.dataset.chatPending = "1";
+        }
+        window.dispatchEvent(
+          new CustomEvent("portfolio:open-chat", { detail: { trigger: chatDesktopBtn } }),
+        );
       });
     }
 
