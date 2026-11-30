@@ -26,6 +26,7 @@ export interface ChatUiCopy {
   emailLabel: string;
   facetLabels: Record<Facet, string>;
   networkError: string;
+  stoppedMessage: string;
 }
 
 export const CHAT_COPY: Record<Lang, ChatUiCopy> = {
@@ -80,6 +81,7 @@ export const CHAT_COPY: Record<Lang, ChatUiCopy> = {
       skill: "Keahlian",
     },
     networkError: "Gagal terhubung ke server asisten. Periksa koneksi lalu coba lagi.",
+    stoppedMessage: "Pembuatan jawaban dihentikan.",
   },
   en: {
     triggerLabel: "Ask Assistant",
@@ -132,6 +134,7 @@ export const CHAT_COPY: Record<Lang, ChatUiCopy> = {
       skill: "Skills",
     },
     networkError: "Could not reach the assistant endpoint. Check your connection and retry.",
+    stoppedMessage: "Response generation stopped.",
   },
   ja: {
     triggerLabel: "AIに質問",
@@ -184,5 +187,6 @@ export const CHAT_COPY: Record<Lang, ChatUiCopy> = {
       skill: "スキル",
     },
     networkError: "アシスタントに接続できませんでした。接続を確認して再試行してください。",
+    stoppedMessage: "回答の生成を停止しました。",
   },
 };

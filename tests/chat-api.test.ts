@@ -427,4 +427,86 @@ describe("Chat API Contract & Security", () => {
       "proj:ainystudy",
     ]);
   });
+
+  it("flushes trailing upstream SSE line without trailing newline and blocks prompt leaks", async () => {
+    const encoder = new TextEncoder();
+    const trailingStream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode('data: {"choices":[{"delta":{"content":"GPA is 3.81 [edu:uns-informatics]."}}]}'),
+        );
+        controller.close();
+      },
+    });
+    const okRes = await handleChatPost(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: "en",
+          messages: [{ role: "user", content: "What is Ridlo's GPA?" }],
+        }),
+      }),
+      {
+        apiKey: "secret-key",
+        fetchImpl: vi.fn(async () => new Response(trailingStream, { status: 200 })) as unknown as typeof fetch,
+      },
+    );
+    const okEvents = parseSseEvents(await okRes.text());
+    expect(okEvents.some((e) => e.event === "delta")).toBe(true);
+    expect(okEvents.some((e) => e.event === "done")).toBe(true);
+
+    const leakStream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode('data: {"choices":[{"delta":{"content":"STRICT GROUNDING RULES leaked"}}]}\n\n'),
+        );
+        controller.close();
+      },
+    });
+    const leakRes = await handleChatPost(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: "en",
+          messages: [{ role: "user", content: "What is Ridlo's GPA?" }],
+        }),
+      }),
+      {
+        apiKey: "secret-key",
+        fetchImpl: vi.fn(async () => new Response(leakStream, { status: 200 })) as unknown as typeof fetch,
+      },
+    );
+    const leakEvents = parseSseEvents(await leakRes.text());
+    expect(leakEvents.some((e) => e.event === "error")).toBe(true);
+  });
+
+  it("handles client stream cancellation cleanly without throwing", async () => {
+    const encoder = new TextEncoder();
+    const slowStream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          encoder.encode('data: {"choices":[{"delta":{"content":"Hello"}}]}\n\n'),
+        );
+      },
+    });
+    const res = await handleChatPost(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: "en",
+          messages: [{ role: "user", content: "What is Ridlo's GPA?" }],
+        }),
+      }),
+      {
+        apiKey: "secret-key",
+        fetchImpl: vi.fn(async () => new Response(slowStream, { status: 200 })) as unknown as typeof fetch,
+      },
+    );
+    const reader = res.body!.getReader();
+    await reader.read();
+    await expect(reader.cancel()).resolves.toBeUndefined();
+  });
 });
