@@ -47,7 +47,7 @@ function renderInline(
             href={href}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
-            className="font-medium text-[var(--app-accent)] underline underline-offset-2 hover:text-[var(--app-pop)]"
+            className="font-medium text-[var(--app-accent)] underline underline-offset-2 hover:text-[var(--app-pop-text)]"
           >
             {label}
           </a>,
@@ -94,7 +94,7 @@ function renderInline(
               type="button"
               onClick={() => onSelectSource(source)}
               title={source.title}
-              className="mx-0.5 inline-flex items-center gap-1 rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] px-1.5 py-0.5 font-mono text-[0.72em] font-medium text-[var(--app-accent)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop)] transition-colors cursor-pointer align-baseline"
+              className="mx-0.5 inline-flex items-center gap-1 rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] px-1.5 py-0.5 font-mono text-[0.72em] font-medium text-[var(--app-accent)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop-text)] transition-colors cursor-pointer align-baseline"
             >
               <span>{id}</span>
             </button>,
@@ -111,7 +111,7 @@ function renderInline(
             href={cleanUrl}
             target={cleanUrl.startsWith("mailto:") ? undefined : "_blank"}
             rel={cleanUrl.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-            className="font-medium text-[var(--app-accent)] underline underline-offset-2 hover:text-[var(--app-pop)] break-all"
+            className="font-medium text-[var(--app-accent)] underline underline-offset-2 hover:text-[var(--app-pop-text)] break-all"
           >
             {cleanUrl.replace(/^mailto:/i, "")}
           </a>,

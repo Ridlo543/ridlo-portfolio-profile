@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   ChevronDown,
   MessageSquare,
   RotateCcw,
@@ -537,7 +536,7 @@ export default function PortfolioChat() {
                 disabled={messages.length === 0 && !isStreaming}
                 aria-label={copy.resetLabel}
                 title={copy.resetLabel}
-                className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-text-muted)] hover:border-[var(--app-border-strong)] hover:text-[var(--app-text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-text-muted)] hover:border-[var(--app-border-strong)] hover:text-[var(--app-text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -546,7 +545,7 @@ export default function PortfolioChat() {
                 onClick={() => closeDrawer(false)}
                 aria-label={copy.closeAria}
                 title={copy.closeAria}
-                className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-text)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface-raised)] text-[var(--app-text)] hover:border-[var(--app-pop)] hover:text-[var(--app-pop-text)] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -588,7 +587,7 @@ export default function PortfolioChat() {
                         onClick={() => void sendPrompt(starter.prompt)}
                         className="group text-left rounded-[12px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2.5 hover:border-[var(--app-accent)] hover:bg-[var(--app-surface-raised)] transition-colors cursor-pointer"
                       >
-                        <span className="block text-xs font-semibold text-[var(--app-accent)] group-hover:text-[var(--app-pop)] transition-colors">
+                        <span className="block text-xs font-semibold text-[var(--app-accent)] group-hover:text-[var(--app-pop-text)] transition-colors">
                           {starter.label}
                         </span>
                         <span className="mt-0.5 block text-xs text-[var(--app-text-muted)] leading-snug">
@@ -640,14 +639,14 @@ export default function PortfolioChat() {
                       </div>
 
                       {turn.inScope === false ? (
-                        <span className="inline-block rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-pop-soft)] px-2 py-0.5 text-[0.7rem] font-semibold text-[var(--app-pop)]">
+                        <span className="inline-block rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-pop-soft)] px-2 py-0.5 text-[0.7rem] font-semibold text-[var(--app-pop-text)]">
                           {copy.outOfScopeBadge}
                         </span>
                       ) : null}
 
                       {turn.error ? (
                         <div className="space-y-2.5">
-                          <p className="text-sm text-[var(--app-pop)] font-medium leading-relaxed">
+                          <p className="text-sm text-[var(--app-pop-text)] font-medium leading-relaxed">
                             {turn.error}
                           </p>
                           <div className="flex flex-wrap items-center gap-2">
@@ -659,17 +658,16 @@ export default function PortfolioChat() {
                                     reuseLastUser: true,
                                   })
                                 }
-                                className="inline-flex items-center gap-1.5 min-h-[36px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
+                                className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
                               >
                                 {copy.retryLabel}
                               </button>
                             ) : null}
                             <a
                               href="mailto:ridloabdullahulinnuha543@gmail.com"
-                              className="inline-flex items-center gap-1 min-h-[36px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
+                              className="inline-flex items-center min-h-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
                             >
                               <span>{copy.emailLabel}</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                           </div>
                         </div>
@@ -714,7 +712,7 @@ export default function PortfolioChat() {
                               }))
                             }
                             aria-expanded={isSourcesOpen}
-                            className="flex w-full items-center justify-between gap-2 text-left text-xs text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-0.5"
+                            className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left text-xs text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-2"
                           >
                             <span className="font-medium">{copy.sourcesLabel}</span>
                             <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] text-[var(--app-text-muted)] tabular-nums">
@@ -744,7 +742,7 @@ export default function PortfolioChat() {
                                     onClick={() =>
                                       navigatePortfolioToSource(src, closeDrawer)
                                     }
-                                    className="w-full text-left rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-2 hover:border-[var(--app-accent)] transition-colors cursor-pointer"
+                                    className="w-full min-h-[44px] text-left rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2.5 hover:border-[var(--app-accent)] transition-colors cursor-pointer"
                                   >
                                     <div className="flex items-center justify-between gap-2">
                                       <span className="font-mono text-[0.68rem] text-[var(--app-accent)]">
@@ -780,7 +778,10 @@ export default function PortfolioChat() {
             onSubmit={handleSubmit}
             className="border-t border-[var(--app-border)] bg-[var(--app-surface)] p-3.5 space-y-2 shrink-0"
           >
-            <label htmlFor="portfolio-chat-input" className="sr-only">
+            <label
+              htmlFor="portfolio-chat-input"
+              className="block text-xs font-medium text-[var(--app-text-muted)]"
+            >
               {copy.inputLabel}
             </label>
             <div className="flex items-end gap-2">
@@ -798,7 +799,7 @@ export default function PortfolioChat() {
                   }
                 }}
                 placeholder={copy.inputPlaceholder}
-                className="flex-1 resize-none rounded-[12px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:outline-none"
+                className="flex-1 resize-none rounded-[12px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
               />
               {isStreaming ? (
                 <button
@@ -806,7 +807,7 @@ export default function PortfolioChat() {
                   onClick={stopStreaming}
                   aria-label={copy.stopLabel}
                   title={copy.stopLabel}
-                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-surface-raised)] text-[var(--app-pop)] hover:bg-[var(--app-pop-soft)] cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-surface-raised)] text-[var(--app-pop-text)] hover:bg-[var(--app-pop-soft)] cursor-pointer shrink-0"
                 >
                   <Square className="h-4 w-4 fill-current" aria-hidden="true" />
                 </button>
@@ -827,7 +828,7 @@ export default function PortfolioChat() {
               <span>{copy.contactFallback}</span>
               <a
                 href="mailto:ridloabdullahulinnuha543@gmail.com"
-                className="font-medium text-[var(--app-accent)] hover:text-[var(--app-pop)] hover:underline underline-offset-2"
+                className="inline-flex items-center min-h-[44px] px-1 font-medium text-[var(--app-accent)] hover:text-[var(--app-pop-text)] hover:underline underline-offset-2"
               >
                 {copy.emailLabel}
               </a>
