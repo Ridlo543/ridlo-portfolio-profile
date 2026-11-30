@@ -4,7 +4,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "profile:overview",
     facet: "profile",
-    title: "Ridlo Abdullah Ulinnuha — Profile & Track Record",
+    title: "Ridlo Abdullah Ulinnuha: Profile & Track Record",
     priority: 1.2,
     keywords: [
       "ridlo",
@@ -181,7 +181,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "edu:uns-informatics",
     facet: "education",
-    title: "S1 Informatika — Universitas Sebelas Maret (UNS)",
+    title: "S1 Informatika, Universitas Sebelas Maret (UNS)",
     priority: 1.15,
     keywords: [
       "universitas",
@@ -274,7 +274,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "exp:neo-edukasi-dev",
     facet: "experience",
-    title: "Web Developer — Neo Edukasi (CV. Cendekia Karya)",
+    title: "Web Developer at Neo Edukasi (CV. Cendekia Karya)",
     priority: 1.15,
     keywords: [
       "neo edukasi",
@@ -323,7 +323,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "exp:neo-edukasi-intern",
     facet: "experience",
-    title: "Web Developer Intern — Neo Edukasi (CV. Cendekia Karya)",
+    title: "Web Developer Intern at Neo Edukasi (CV. Cendekia Karya)",
     keywords: [
       "intern",
       "internship",
@@ -355,7 +355,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "exp:bangkit-ml",
     facet: "experience",
-    title: "Machine Learning Cohort — Bangkit Academy (Google, GoTo, Traveloka)",
+    title: "Machine Learning Cohort at Bangkit Academy (Google, GoTo, Traveloka)",
     keywords: [
       "bangkit",
       "bangkit academy",
@@ -395,7 +395,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "exp:ta-uns-db-web",
     facet: "experience",
-    title: "Teaching Assistant — Databases & Web Programming (UNS)",
+    title: "Teaching Assistant: Databases & Web Programming (UNS)",
     keywords: [
       "asisten dosen",
       "asdos",
@@ -434,7 +434,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "exp:ta-uns-stats",
     facet: "experience",
-    title: "Teaching Assistant — Statistics Practicum (UNS)",
+    title: "Teaching Assistant: Statistics Practicum (UNS)",
     keywords: [
       "asisten praktikum",
       "statistika",
@@ -977,7 +977,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "skill:ai-tooling",
     facet: "skill",
-    title: "Skills — AI Agents, RAG & Tooling",
+    title: "Skills: AI Agents, RAG & Tooling",
     keywords: [
       "skill",
       "keahlian",
@@ -1011,7 +1011,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "skill:web-backend",
     facet: "skill",
-    title: "Skills — Web, Backend & Databases",
+    title: "Skills: Web, Backend & Databases",
     keywords: [
       "skill",
       "keahlian",
@@ -1055,7 +1055,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "skill:ml-ai",
     facet: "skill",
-    title: "Skills — Machine Learning & Data Science",
+    title: "Skills: Machine Learning & Data Science",
     keywords: [
       "skill",
       "keahlian",
@@ -1101,7 +1101,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "skill:ops-devops",
     facet: "skill",
-    title: "Skills — Servers, Cloud & DevOps",
+    title: "Skills: Servers, Cloud & DevOps",
     keywords: [
       "skill",
       "keahlian",
@@ -1138,7 +1138,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "skill:mobile-testing",
     facet: "skill",
-    title: "Skills — Mobile Development, Testing & Integrations",
+    title: "Skills: Mobile Development, Testing & Integrations",
     keywords: [
       "skill",
       "keahlian",
@@ -1254,7 +1254,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "sertifikat ml",
     ],
     content:
-      "Verified Coursera & DeepLearning.AI credentials: DeepLearning.AI TensorFlow Developer Professional Certificate (Nov 6, 2024, verify ID 6V17I5Q2O90B — neural networks, CNNs, NLP, sequences/time series), DeepLearning.AI & Stanford University Machine Learning Specialization (Oct 2024, ID 00WQASW7VVHP), DeepLearning.AI Linear Algebra for Machine Learning and Data Science (Oct 2024, ID W1ZSL6GU8MZL), Google Using Python to Interact with the Operating System (RW9ED7V3EODA), and Google Crash Course on Python (Sep 2024, J5KO7XD42ZFM).",
+      "Verified Coursera & DeepLearning.AI credentials: DeepLearning.AI TensorFlow Developer Professional Certificate (Nov 6, 2024, verify ID 6V17I5Q2O90B: neural networks, CNNs, NLP, sequences/time series), DeepLearning.AI & Stanford University Machine Learning Specialization (Oct 2024, ID 00WQASW7VVHP), DeepLearning.AI Linear Algebra for Machine Learning and Data Science (Oct 2024, ID W1ZSL6GU8MZL), Google Using Python to Interact with the Operating System (RW9ED7V3EODA), and Google Crash Course on Python (Sep 2024, J5KO7XD42ZFM).",
     snippet: {
       id: "DeepLearning.AI TensorFlow Developer (6V17I5Q2O90B), Stanford ML Specialization, Google Python",
       en: "DeepLearning.AI TensorFlow Developer (6V17I5Q2O90B), Stanford ML Specialization, Google Python",
@@ -1286,7 +1286,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "sertifikat cloud",
     ],
     content:
-      "Cloud & Networking credentials: Alibaba Cloud Certified Developer (issued March 2024, Serial Number ACCD0119700100009002, valid until March 6, 2026), Cisco Networking Academy CCNAv7: Introduction to Networks (June 26, 2024, Universitas Sebelas Maret Surakarta — switching, routing, IPv4/IPv6, OSI layers, small network security), and AWS Cloud Computing certification.",
+      "Cloud & Networking credentials: Alibaba Cloud Certified Developer (issued March 2024, Serial Number ACCD0119700100009002, valid until March 6, 2026), Cisco Networking Academy CCNAv7: Introduction to Networks (June 26, 2024, Universitas Sebelas Maret Surakarta: switching, routing, IPv4/IPv6, OSI layers, small network security), and AWS Cloud Computing certification.",
     snippet: {
       id: "Alibaba Cloud Certified Developer (ACCD0119700100009002), Cisco CCNAv7, AWS Cloud",
       en: "Alibaba Cloud Certified Developer (ACCD0119700100009002), Cisco CCNAv7, AWS Cloud",

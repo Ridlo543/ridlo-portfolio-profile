@@ -26,6 +26,7 @@
   --app-accent: #5a4fd8;
   --app-accent-soft: rgb(90 79 216 / 0.1);
   --app-pop: #ff5fa8;
+  --app-pop-text: #b4185f;
   --app-pop-soft: rgb(255 95 168 / 0.12);
   --app-shade: #b8b3ff;
   --app-on-primary: #ffffff;
@@ -55,6 +56,7 @@
   --app-accent: #9d9bff;
   --app-accent-soft: rgb(157 155 255 / 0.14);
   --app-pop: #ff5fa8;
+  --app-pop-text: #ff85bd;
   --app-pop-soft: rgb(255 95 168 / 0.16);
   --app-shade: #3b338a;
   --app-on-primary: #110f29;
@@ -123,6 +125,19 @@ textarea {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for] {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
 }
 
 .bento-theme {
@@ -766,7 +781,7 @@ a {
   inset: 0;
   width: 42%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--app-accent), var(--app-pop));
+  background: var(--app-pop);
   animation: chat-bar-slide 1.25s infinite ease-in-out;
 }
 @keyframes chat-bar-slide {
