@@ -25,7 +25,6 @@ interface ChatTurn {
   displayedContent?: string;
   sources?: SourceSummary[];
   citations?: string[];
-  retrievalMs?: number;
   inScope?: boolean;
   streaming?: boolean;
   error?: string;
@@ -198,6 +197,7 @@ export default function PortfolioChat() {
 
   const closeDrawer = useCallback((skipFocusReturn = false) => {
     skipReturnFocusRef.current = skipFocusReturn;
+    setIsOpen(false);
     const dialog = dialogRef.current;
     if (dialog?.open) {
       dialog.close();
@@ -392,7 +392,6 @@ export default function PortfolioChat() {
                     ? {
                         ...m,
                         sources: meta.sources,
-                        retrievalMs: meta.retrievalMs,
                         inScope: meta.inScope,
                       }
                     : m,
@@ -612,21 +611,32 @@ export default function PortfolioChat() {
                   );
                 }
 
-                const sources = turn.sources ?? [];
+                const rawSources = turn.sources ?? [];
                 const isSourcesOpen = Boolean(expandedSources[turn.id]);
                 const visibleText = turn.displayedContent ?? turn.content;
                 const isTyping =
                   Boolean(turn.streaming) ||
                   visibleText.length < turn.content.length;
+                const displaySources = (() => {
+                  if (!isTyping && turn.citations && turn.citations.length > 0) {
+                    const byId = new Map(
+                      rawSources.map((s) => [s.id.toLowerCase(), s]),
+                    );
+                    const cited = turn.citations
+                      .map((id) => byId.get(id.toLowerCase()))
+                      .filter((s): s is SourceSummary => Boolean(s));
+                    if (cited.length > 0) return cited;
+                  }
+                  return !isTyping && rawSources.length > 3
+                    ? rawSources.slice(0, 3)
+                    : rawSources;
+                })();
 
                 return (
                   <div key={turn.id} className="space-y-2">
-                    <div className="rounded-[14px] rounded-bl-[4px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/85 px-3.5 py-3 space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[0.68rem] font-semibold tracking-wide text-[var(--app-accent)]">
-                          {copy.assistantBadge}
-                        </span>
-                        {isTyping && visibleText.length > 0 ? (
+                    <div className="rounded-[14px] rounded-bl-[4px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/85 px-3.5 py-3 space-y-2">
+                      {isTyping && visibleText.length > 0 ? (
+                        <div className="flex items-center justify-end">
                           <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-[var(--app-text-muted)]">
                             <span className="chat-typing-dots inline-flex items-center gap-1" aria-hidden="true">
                               <span />
@@ -635,9 +645,8 @@ export default function PortfolioChat() {
                             </span>
                             <span>{copy.typingLabel}</span>
                           </span>
-                        ) : null}
-                      </div>
-
+                        </div>
+                      ) : null}
                       {turn.inScope === false ? (
                         <span className="inline-block rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-pop-soft)] px-2 py-0.5 text-[0.7rem] font-semibold text-[var(--app-pop-text)]">
                           {copy.outOfScopeBadge}
@@ -674,7 +683,7 @@ export default function PortfolioChat() {
                       ) : visibleText ? (
                         <MarkdownMessage
                           content={visibleText}
-                          sources={sources}
+                          sources={displaySources}
                           streaming={isTyping}
                           onSelectSource={(src) =>
                             navigatePortfolioToSource(src, closeDrawer)
@@ -689,11 +698,8 @@ export default function PortfolioChat() {
                               <span />
                             </span>
                             <p className="text-xs font-medium text-[var(--app-text-muted)]">
-                              {sources.length > 0
-                                ? copy.draftingLabel.replace(
-                                    "{count}",
-                                    String(sources.length),
-                                  )
+                              {rawSources.length > 0
+                                ? copy.draftingLabel
                                 : copy.searchingLabel}
                             </p>
                           </div>
@@ -701,31 +707,46 @@ export default function PortfolioChat() {
                         </div>
                       )}
 
-                      {sources.length > 0 ? (
-                        <div className="border-t border-[var(--app-border)] pt-2">
+                      {!isTyping && displaySources.length > 0 ? (
+                        <div className="border-t border-[var(--app-border)] pt-1">
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={(e) => {
+                              const btn = e.currentTarget;
+                              const willOpen = !isSourcesOpen;
                               setExpandedSources((prev) => ({
                                 ...prev,
-                                [turn.id]: !prev[turn.id],
-                              }))
-                            }
+                                [turn.id]: willOpen,
+                              }));
+                              if (willOpen) {
+                                requestAnimationFrame(() => {
+                                  btn.nextElementSibling?.scrollIntoView({
+                                    block: "nearest",
+                                    behavior: prefersReducedMotion()
+                                      ? "auto"
+                                      : "smooth",
+                                  });
+                                });
+                              }
+                            }}
                             aria-expanded={isSourcesOpen}
-                            className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left text-xs text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-2"
+                            className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left text-xs text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-1"
                           >
-                            <span className="font-medium">{copy.sourcesLabel}</span>
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] text-[var(--app-text-muted)] tabular-nums">
-                              <span>
-                                {copy.sourcesCount
-                                  .replace("{count}", String(sources.length))
-                                  .replace(
-                                    "{ms}",
-                                    String(turn.retrievalMs ?? 0),
-                                  )}
+                            <span className="inline-flex items-center gap-1.5 font-medium shrink-0">
+                              <span>{copy.sourcesLabel}</span>
+                              <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.2 text-[0.68rem] font-semibold tabular-nums text-[var(--app-text)]">
+                                {copy.sourcesCount.replace(
+                                  "{count}",
+                                  String(displaySources.length),
+                                )}
+                              </span>
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 min-w-0 text-[0.72rem] text-[var(--app-text-muted)]">
+                              <span className="truncate">
+                                {displaySources[0]?.title}
                               </span>
                               <ChevronDown
-                                className={`h-3.5 w-3.5 transition-transform ${
+                                className={`h-3.5 w-3.5 shrink-0 transition-transform ${
                                   isSourcesOpen ? "rotate-180" : ""
                                 }`}
                                 aria-hidden="true"
@@ -734,30 +755,27 @@ export default function PortfolioChat() {
                           </button>
 
                           {isSourcesOpen ? (
-                            <ul className="mt-2 space-y-1.5">
-                              {sources.map((src) => (
+                            <ul className="mt-1 max-h-44 overflow-y-auto space-y-1 pr-0.5">
+                              {displaySources.map((src, idx) => (
                                 <li key={src.id}>
                                   <button
                                     type="button"
                                     onClick={() =>
                                       navigatePortfolioToSource(src, closeDrawer)
                                     }
-                                    className="w-full min-h-[44px] text-left rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2.5 hover:border-[var(--app-accent)] transition-colors cursor-pointer"
+                                    className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-2 hover:border-[var(--app-accent)] transition-colors cursor-pointer"
                                   >
-                                    <div className="flex items-center justify-between gap-2">
-                                      <span className="font-mono text-[0.68rem] text-[var(--app-accent)]">
-                                        {src.id}
+                                    <span className="flex items-center gap-2 min-w-0">
+                                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--app-accent-soft)] text-[0.68rem] font-semibold text-[var(--app-accent)] tabular-nums">
+                                        {idx + 1}
                                       </span>
-                                      <span className="text-[0.68rem] font-medium text-[var(--app-text-muted)]">
-                                        {copy.facetLabels[src.facet]}
+                                      <span className="truncate text-xs font-medium text-[var(--app-text)]">
+                                        {src.title}
                                       </span>
-                                    </div>
-                                    <p className="mt-0.5 text-xs font-semibold text-[var(--app-text)]">
-                                      {src.title}
-                                    </p>
-                                    <p className="mt-0.5 text-[0.72rem] text-[var(--app-text-muted)] leading-snug">
-                                      {src.snippet}
-                                    </p>
+                                    </span>
+                                    <span className="shrink-0 text-[0.68rem] font-medium text-[var(--app-text-muted)]">
+                                      {copy.facetLabels[src.facet]}
+                                    </span>
                                   </button>
                                 </li>
                               ))}
