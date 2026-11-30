@@ -112,7 +112,7 @@ function containsSensitiveLeak(text: string, apiKey?: string): boolean {
   if (apiKey && apiKey.length >= 8 && text.includes(apiKey)) return true;
   if (/\b(KV_REST_API_TOKEN|UPSTASH_REDIS_REST_TOKEN)\b/.test(text)) return true;
   if (/<\/?retrieved_context>/i.test(text)) return true;
-  if (/\b(STRICT GROUNDING RULES|RESPONSE LENGTH MODE|PORTFOLIO ASSISTANT IDENTITY)\b/.test(text)) {
+  if (/\b(IDENTITY & PROFILING|STRICT GROUNDING & SECURITY RULES|FORMATTING RULES)\b/.test(text)) {
     return true;
   }
   return false;

@@ -300,12 +300,16 @@ export function tokenizeSubwords(rawText: string): string[] {
     }
   }
 
-  // Add character 3-grams for typo resilience (e.g. sertipikat ~ sertifikat)
+  // Add character 3-grams for ASCII typo resilience and 2-grams for CJK phrases
   const seenWords = new Set(words);
   for (const w of seenWords) {
     if (w.length >= 4 && /^[a-z0-9]+$/.test(w)) {
       for (let i = 0; i <= w.length - 3; i++) {
         out.push(`~${w.slice(i, i + 3)}`);
+      }
+    } else if (w.length >= 2 && /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(w)) {
+      for (let i = 0; i <= w.length - 2; i++) {
+        out.push(`~${w.slice(i, i + 2)}`);
       }
     }
   }
