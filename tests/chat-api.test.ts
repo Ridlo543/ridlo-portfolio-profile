@@ -509,4 +509,77 @@ describe("Chat API Contract & Security", () => {
     await reader.read();
     await expect(reader.cancel()).resolves.toBeUndefined();
   });
+
+  it("returns 504 UPSTREAM_TIMEOUT when the provider never sends headers", async () => {
+    const stalledFetch = vi.fn(
+      (_url: RequestInfo | URL, init?: RequestInit) => {
+        const { promise, reject } = Promise.withResolvers<Response>();
+        init?.signal?.addEventListener("abort", () =>
+          reject(new DOMException("Aborted", "AbortError")),
+        );
+        return promise;
+      },
+    ) as unknown as typeof fetch;
+
+    const res = await handleChatPost(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: "en",
+          messages: [{ role: "user", content: "What is Ridlo's GPA?" }],
+        }),
+      }),
+      { apiKey: "secret-key", upstreamTimeoutMs: 40, fetchImpl: stalledFetch },
+    );
+
+    expect(res.status).toBe(504);
+    const body = (await res.json()) as { error: { code: string } };
+    expect(body.error.code).toBe("UPSTREAM_TIMEOUT");
+  });
+
+  it("emits UPSTREAM_TIMEOUT when the answer stream stalls after the first token", async () => {
+    const encoder = new TextEncoder();
+
+    const res = await handleChatPost(
+      new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: "en",
+          messages: [{ role: "user", content: "Explain everything about Ridlo" }],
+        }),
+      }),
+      {
+        apiKey: "secret-key",
+        streamStallTimeoutMs: 40,
+        fetchImpl: vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+          const signal = init?.signal;
+          const body = new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(
+                encoder.encode(
+                  'data: {"choices":[{"delta":{"content":"Partial"}}]}\n\n',
+                ),
+              );
+              signal?.addEventListener("abort", () => {
+                try {
+                  controller.error(new DOMException("Aborted", "AbortError"));
+                } catch {
+                  // Already errored or closed
+                }
+              });
+            },
+          });
+          return new Response(body, { status: 200 });
+        }) as unknown as typeof fetch,
+      },
+    );
+
+    expect(res.status).toBe(200);
+    const events = parseSseEvents(await res.text());
+    expect(events.some((e) => e.event === "delta")).toBe(true);
+    const errorEvent = events.find((e) => e.event === "error");
+    expect(errorEvent?.data).toMatchObject({ code: "UPSTREAM_TIMEOUT" });
+  });
 });
