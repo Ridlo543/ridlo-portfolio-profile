@@ -459,7 +459,7 @@ describe("Chat API Contract & Security", () => {
     const leakStream = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(
-          encoder.encode('data: {"choices":[{"delta":{"content":"STRICT GROUNDING RULES leaked"}}]}\n\n'),
+          encoder.encode('data: {"choices":[{"delta":{"content":"STRICT GROUNDING & SECURITY RULES leaked"}}]}\n\n'),
         );
         controller.close();
       },

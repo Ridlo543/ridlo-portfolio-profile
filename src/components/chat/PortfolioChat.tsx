@@ -87,7 +87,10 @@ function navigatePortfolioToSource(
       const visibleTarget =
         targets.find((el) => el.offsetParent !== null) ?? targets[0];
       if (visibleTarget) {
-        visibleTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+        visibleTarget.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "center",
+        });
         visibleTarget.classList.add("chat-highlight-pulse");
         window.setTimeout(() => {
           visibleTarget.classList.remove("chat-highlight-pulse");
