@@ -71,7 +71,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "何ができる",
     ],
     content:
-      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 5 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 19 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
+      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 5 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 18 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
     snippet: {
       id: "Peran asisten portofolio Ridlo & cakupan data terverifikasi",
       en: "Portfolio assistant role and verified knowledge scope",
@@ -1171,7 +1171,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "cert:overview",
     facet: "credential",
-    title: "Credentials & Certificates Overview (19 Verified Files)",
+    title: "Credentials & Certificates Overview (18 Verified Files)",
     priority: 1.05,
     keywords: [
       "sertifikat",
@@ -1182,24 +1182,24 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "credential",
       "ijazah",
       "lisensi",
-      "19",
+      "18",
       "daftar sertifikat",
       "semua sertifikat",
       "資格",
       "認定",
     ],
     content:
-      "Ridlo's portfolio includes 19 downloadable verified certificates and official letters across 4 categories: Career/Work Letters (Bangkit 2024 ML Completion & Graduation Letter, MSIB Kampus Merdeka, Neo Edukasi Internship Letter, UNS Database TA & Statistics TA certificates), ML & Data (DeepLearning.AI TensorFlow Developer, DeepLearning.AI & Stanford ML Specialization, Linear Algebra for ML, Google Python, Dicoding AI/Python/Data Visualization/SQL), Web & Mobile (Progate Full Stack Bootcamp, IDCamp Front-End Intermediate, Dicoding Back-End/Front-End/Web/JS), and Cloud & Network (Alibaba Cloud Certified Developer, Cisco CCNAv7 Introduction to Networks, AWS Cloud Computing).",
+      "Ridlo's portfolio includes 18 downloadable verified certificates and official letters across 4 categories: Career/Work Letters (Bangkit 2024 ML Completion & Graduation Letter, MSIB Kampus Merdeka, UNS Database TA & Statistics TA certificates), ML & Data (DeepLearning.AI TensorFlow Developer, DeepLearning.AI & Stanford ML Specialization, Linear Algebra for ML, Google Python, Dicoding AI/Python/Data Visualization/SQL), Web & Mobile (Progate Full Stack Bootcamp, IDCamp Front-End Intermediate, Dicoding Back-End/Front-End/Web/JS), and Cloud & Network (Alibaba Cloud Certified Developer, Cisco CCNAv7 Introduction to Networks, AWS Cloud Computing).",
     snippet: {
-      id: "19 sertifikat & surat resmi terverifikasi (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
-      en: "19 verified certificates & official letters (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
-      ja: "19件の認定資格・公式証明書（Bangkit、TensorFlow、Alibaba Cloud、CCNAv7、UNS）",
+      id: "18 sertifikat & surat resmi terverifikasi (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
+      en: "18 verified certificates & official letters (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
+      ja: "18件の認定資格・公式証明書（Bangkit、TensorFlow、Alibaba Cloud、CCNAv7、UNS）",
     },
     action: {
       type: "tab",
       tab: "credentials",
       modal: "certs",
-      label: { id: "Lihat 19 Sertifikat", en: "See All 19 Certificates", ja: "全19件の資格を見る" },
+      label: { id: "Lihat 18 Sertifikat", en: "See All 18 Certificates", ja: "全18件の資格を見る" },
     },
   },
   {
@@ -1302,11 +1302,9 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "cert:work-ta-letters",
     facet: "credential",
-    title: "Official Work & Teaching Assistant Certificates",
+    title: "Official Teaching Assistant Certificates",
     keywords: [
       "surat keterangan",
-      "internship letter",
-      "neo edukasi",
       "asisten dosen",
       "sk dekan",
       "275.1",
@@ -1317,11 +1315,11 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "pengalaman kerja",
     ],
     content:
-      "Official employment and academic letters available for download: Neo Edukasi Web Developer Internship Completion Letter (CV Cendekia Karya, March 2024, covering Jan–Feb 2024 internship), UNS Assistant Lecturer Certificate for Database Course Class D (SK Dekan No. 275.1/UN27.12/HK.04/2024, Odd Semester 2024/2025, Feb 2025), and UNS Assistant Lecturer Certificate for Data Science Statistics Practicum Class A (SK Dekan No. 153, Odd Semester 2023/2024, Feb 2024).",
+      "Official academic letters available for download: UNS Assistant Lecturer Certificate for Database Course Class D (SK Dekan No. 275.1/UN27.12/HK.04/2024, Odd Semester 2024/2025, Feb 2025), and UNS Assistant Lecturer Certificate for Data Science Statistics Practicum Class A (SK Dekan No. 153, Odd Semester 2023/2024, Feb 2024).",
     snippet: {
-      id: "Surat Keterangan Magang Neo Edukasi & SK Dekan Asisten Dosen Basis Data / Statistika UNS",
-      en: "Neo Edukasi Internship Letter & UNS Dean Decree TA Certificates (Databases / Statistics)",
-      ja: "Neo Edukasiインターン証明書・UNS学部長発令TA証明書（データベース・統計学）",
+      id: "SK Dekan Asisten Dosen Basis Data / Statistika UNS",
+      en: "UNS Dean Decree TA Certificates (Databases / Statistics)",
+      ja: "UNS学部長発令TA証明書（データベース・統計学）",
     },
     action: {
       type: "tab",

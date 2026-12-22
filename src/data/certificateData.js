@@ -60,16 +60,6 @@ const rawCertificates = [
     featured: true,
   },
   {
-    title: "Neo Edukasi Web Developer Internship Letter",
-    issuer: "CV Cendekia Karya",
-    date: "Mar 2024",
-    categories: ["career"],
-    description:
-      "Internship completion letter for Web Developer work at Neo Edukasi from January to February 2024.",
-    file: "PengalamanKerja/Surat Keterangan Internship Neo Edukasi.pdf",
-    featured: true,
-  },
-  {
     title: "Assistant Lecturer - Database Course",
     issuer: "Sebelas Maret University",
     date: "Feb 2025",
