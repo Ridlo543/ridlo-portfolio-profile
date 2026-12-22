@@ -1,0 +1,45 @@
+---
+// A short card for the first tab. The full story of each project is in the dialog.
+import type { BilingualProject } from "../../i18n/content";
+import { ui, defaultLang } from "../../i18n/ui";
+
+interface Props {
+  project: BilingualProject;
+  shot: number;
+  lead?: boolean;
+}
+
+const { project, shot, lead = false } = Astro.props;
+const lang = defaultLang;
+const t = ui[lang];
+const img = project.images![shot];
+const path = `/assets/portofolio/${img.name}`;
+---
+
+<article class:list={["project-card", lead && "project-card--lead"]} data-project-item={project.id} data-shot-group>
+  <button
+    type="button"
+    data-shot
+    data-full={`${path}.webp`}
+    data-w={img.width}
+    data-h={img.height}
+    class="shot"
+    data-i18n-aria="projects.enlarge"
+    aria-label={t["projects.enlarge"]}
+  >
+    <img src={`${path}-740.webp`} alt={img.alt[lang]} data-project-img={shot} width="740" height={Math.round((740 * img.height) / img.width)} />
+  </button>
+  <div class="flex min-w-0 flex-1 flex-col">
+    <p class="text-[0.8125rem] text-[var(--app-text-muted)]">
+      <span data-project-field="visualLabel">{project.visualLabel[lang]}</span>, <span class="tabular-nums" data-project-field="year">{project.year[lang]}</span>
+    </p>
+    <h3 class:list={["mt-0.5 font-semibold leading-snug", lead ? "text-xl" : "text-base"]}>{project.title}</h3>
+    <p class:list={["mt-1.5 text-[var(--app-text-muted)]", lead ? "text-[0.9375rem] leading-relaxed" : "text-sm leading-normal"]} data-project-field="description">{project.description[lang]}</p>
+    <div class="mt-auto flex flex-wrap items-center gap-x-4 pt-1">
+      {project.links.slice(0, 2).map((link, i) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer" class="action-link" data-project-link={i}>{link.label[lang]}</a>
+      ))}
+      <button type="button" class="action-link action-link--quiet" data-open-project={project.id} data-i18n="projects.detail">{t["projects.detail"]}</button>
+    </div>
+  </div>
+</article>

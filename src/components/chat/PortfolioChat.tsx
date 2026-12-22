@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
-  MessageSquare,
   RotateCcw,
   SendHorizontal,
   Square,
@@ -17,6 +16,7 @@ import type {
 } from "../../lib/rag/types";
 import { CHAT_COPY } from "./chatCopy";
 import { MarkdownMessage } from "./MarkdownMessage";
+import { ShinobiIcon } from "./ShinobiIcon";
 
 interface ChatTurn {
   id: string;
@@ -504,9 +504,9 @@ export default function PortfolioChat() {
         aria-label={copy.triggerAria}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[14px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[var(--app-on-pop)] font-bold text-sm shadow-[4px_4px_0_var(--app-shade)] hover:shadow-[5px_5px_0_var(--app-shade)] active:scale-[0.97] transition-transform cursor-pointer"
+        className="lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[10px] border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] font-semibold text-sm shadow-[var(--app-float)] active:translate-y-px"
       >
-        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+        <ShinobiIcon className="h-6 w-7" />
         <span>{copy.triggerLabel}</span>
       </button>
 
@@ -515,17 +515,14 @@ export default function PortfolioChat() {
         id="portfolio-chat-drawer"
         aria-labelledby="chat-drawer-title"
         aria-modal="true"
-        className="chat-drawer p-0 m-0 sm:ml-auto sm:mr-4 sm:my-4 w-full h-[100dvh] sm:h-[calc(100dvh-2rem)] sm:w-[min(92vw,470px)] max-w-none max-h-none sm:rounded-[18px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] shadow-[6px_7px_0_var(--app-shade)] overflow-hidden"
+        className="chat-drawer p-0 m-0 sm:ml-auto sm:mr-4 sm:my-4 w-full h-[100dvh] sm:h-[calc(100dvh-2rem)] sm:w-[min(92vw,470px)] max-w-none max-h-none sm:rounded-[14px] border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text)] shadow-[var(--app-float)] overflow-hidden"
       >
         <div className="flex h-full flex-col">
           {/* Header */}
           <header className="flex items-start justify-between gap-3 border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3.5 shrink-0">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span
-                  className="h-2 w-2 rounded-full bg-[var(--app-pop)] shrink-0"
-                  aria-hidden="true"
-                />
+                <ShinobiIcon className="h-6 w-7 shrink-0" />
                 <h2
                   id="chat-drawer-title"
                   className="text-base font-bold tracking-tight text-[var(--app-text)] truncate"
@@ -533,7 +530,7 @@ export default function PortfolioChat() {
                   {copy.title}
                 </h2>
               </div>
-              <p className="mt-0.5 text-xs text-[var(--app-text-muted)] leading-snug">
+              <p className="mt-0.5 text-[0.8125rem] text-[var(--app-text-muted)] leading-snug">
                 {copy.subtitle}
               </p>
             </div>
@@ -575,17 +572,17 @@ export default function PortfolioChat() {
           >
             {messages.length === 0 ? (
               <div className="space-y-4">
-                <div className="rounded-[14px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/80 p-4 space-y-1.5">
+                <div className="rounded-[14px] border border-[var(--app-border)] bg-[var(--app-surface-raised)]/80 p-4 space-y-1.5">
                   <h3 className="text-sm font-semibold text-[var(--app-text)]">
                     {copy.emptyHeading}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[var(--app-text-muted)]">
+                  <p className="text-[0.8125rem] leading-relaxed text-[var(--app-text-muted)]">
                     {copy.emptyBody}
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-[var(--app-text-muted)]">
+                  <p className="text-[0.8125rem] font-semibold text-[var(--app-text-muted)]">
                     {copy.starterHeading}
                   </p>
                   <div className="grid gap-2">
@@ -594,12 +591,12 @@ export default function PortfolioChat() {
                         key={starter.label}
                         type="button"
                         onClick={() => void sendPrompt(starter.prompt)}
-                        className="group text-left rounded-[12px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2.5 hover:border-[var(--app-accent)] hover:bg-[var(--app-surface-raised)] transition-colors cursor-pointer"
+                        className="group text-left rounded-[12px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2.5 hover:border-[var(--app-accent)] hover:bg-[var(--app-surface-raised)] transition-colors cursor-pointer"
                       >
-                        <span className="block text-xs font-semibold text-[var(--app-accent)] group-hover:text-[var(--app-pop-text)] transition-colors">
+                        <span className="block text-[0.8125rem] font-semibold text-[var(--app-accent)] group-hover:text-[var(--app-pop-text)] transition-colors">
                           {starter.label}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[var(--app-text-muted)] leading-snug">
+                        <span className="mt-0.5 block text-[0.8125rem] text-[var(--app-text-muted)] leading-snug">
                           {starter.prompt}
                         </span>
                       </button>
@@ -612,7 +609,7 @@ export default function PortfolioChat() {
                 if (turn.role === "user") {
                   return (
                     <div key={turn.id} className="flex justify-end">
-                      <div className="max-w-[86%] rounded-[14px] rounded-br-[4px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-primary)] px-3.5 py-2.5 text-sm text-[var(--app-on-primary)] shadow-[2px_3px_0_var(--app-shade)]">
+                      <div className="max-w-[86%] rounded-[14px] rounded-br-[4px] border border-[var(--app-border-strong)] bg-[var(--app-primary)] px-3.5 py-2.5 text-sm text-[var(--app-on-primary)]">
                         <p className="leading-relaxed whitespace-pre-wrap">
                           {turn.content}
                         </p>
@@ -651,14 +648,14 @@ export default function PortfolioChat() {
                             reuseLastUser: true,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] rounded-[10px] border border-[var(--app-border-strong)] bg-[var(--app-surface)] px-3.5 py-2 text-[0.8125rem] font-semibold text-[var(--app-text)] hover:border-[var(--app-pop)] cursor-pointer"
                       >
                         {copy.retryLabel}
                       </button>
                     ) : null}
                     <a
                       href="mailto:ridloabdullahulinnuha543@gmail.com"
-                      className="inline-flex items-center min-h-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2 text-xs font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
+                      className="inline-flex items-center min-h-[44px] rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-3.5 py-2 text-[0.8125rem] font-medium text-[var(--app-accent)] hover:border-[var(--app-accent)]"
                     >
                       <span>{copy.emailLabel}</span>
                     </a>
@@ -667,10 +664,10 @@ export default function PortfolioChat() {
 
                 return (
                   <div key={turn.id} className="space-y-2">
-                    <div className="rounded-[14px] rounded-bl-[4px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/85 px-3.5 py-3 space-y-2">
+                    <div className="rounded-[14px] rounded-bl-[4px] border border-[var(--app-border)] bg-[var(--app-surface-raised)]/85 px-3.5 py-3 space-y-2">
                       {isTyping && visibleText.length > 0 ? (
                         <div className="flex items-center justify-end">
-                          <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-[var(--app-text-muted)]">
+                          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[var(--app-text-muted)]">
                             <span className="chat-typing-dots inline-flex items-center gap-1" aria-hidden="true">
                               <span />
                               <span />
@@ -681,7 +678,7 @@ export default function PortfolioChat() {
                         </div>
                       ) : null}
                       {turn.inScope === false ? (
-                        <span className="inline-block rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-pop-soft)] px-2 py-0.5 text-[0.7rem] font-semibold text-[var(--app-pop-text)]">
+                        <span className="inline-block rounded-[6px] border border-[var(--app-border-strong)] bg-[var(--app-pop-soft)] px-2 py-0.5 text-[0.8125rem] font-semibold text-[var(--app-pop-text)]">
                           {copy.outOfScopeBadge}
                         </span>
                       ) : null}
@@ -698,7 +695,7 @@ export default function PortfolioChat() {
                           />
                           {turn.error ? (
                             <div className="space-y-2 border-t border-[var(--app-border)] pt-2">
-                              <p className="text-xs font-medium text-[var(--app-pop-text)] leading-relaxed">
+                              <p className="text-sm font-medium text-[var(--app-alarm)] leading-relaxed">
                                 {turn.error}
                               </p>
                               {errorActions}
@@ -707,7 +704,7 @@ export default function PortfolioChat() {
                         </div>
                       ) : turn.error ? (
                         <div className="space-y-2.5">
-                          <p className="text-sm text-[var(--app-pop-text)] font-medium leading-relaxed">
+                          <p className="text-sm text-[var(--app-alarm)] font-medium leading-relaxed">
                             {turn.error}
                           </p>
                           {errorActions}
@@ -720,7 +717,7 @@ export default function PortfolioChat() {
                               <span />
                               <span />
                             </span>
-                            <p className="text-xs font-medium text-[var(--app-text-muted)]">
+                            <p className="text-[0.8125rem] font-medium text-[var(--app-text-muted)]">
                               {rawSources.length > 0
                                 ? copy.draftingLabel
                                 : copy.searchingLabel}
@@ -753,18 +750,18 @@ export default function PortfolioChat() {
                               }
                             }}
                             aria-expanded={isSourcesOpen}
-                            className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left text-xs text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-1"
+                            className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left text-[0.8125rem] text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer py-1"
                           >
                             <span className="inline-flex items-center gap-1.5 font-medium shrink-0">
                               <span>{copy.sourcesLabel}</span>
-                              <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.2 text-[0.68rem] font-semibold tabular-nums text-[var(--app-text)]">
+                              <span className="rounded-full border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.2 text-[0.8125rem] font-semibold tabular-nums text-[var(--app-text)]">
                                 {copy.sourcesCount.replace(
                                   "{count}",
                                   String(displaySources.length),
                                 )}
                               </span>
                             </span>
-                            <span className="inline-flex items-center gap-1.5 min-w-0 text-[0.72rem] text-[var(--app-text-muted)]">
+                            <span className="inline-flex items-center gap-1.5 min-w-0 text-[0.8125rem] text-[var(--app-text-muted)]">
                               <span className="truncate">
                                 {displaySources[0]?.title}
                               </span>
@@ -789,14 +786,14 @@ export default function PortfolioChat() {
                                     className="flex w-full min-h-[44px] items-center justify-between gap-2 text-left rounded-[10px] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-2 hover:border-[var(--app-accent)] transition-colors cursor-pointer"
                                   >
                                     <span className="flex items-center gap-2 min-w-0">
-                                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--app-accent-soft)] text-[0.68rem] font-semibold text-[var(--app-accent)] tabular-nums">
+                                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--app-accent-soft)] text-[0.8125rem] font-semibold text-[var(--app-accent)] tabular-nums">
                                         {idx + 1}
                                       </span>
-                                      <span className="truncate text-xs font-medium text-[var(--app-text)]">
+                                      <span className="truncate text-[0.8125rem] font-medium text-[var(--app-text)]">
                                         {src.title}
                                       </span>
                                     </span>
-                                    <span className="shrink-0 text-[0.68rem] font-medium text-[var(--app-text-muted)]">
+                                    <span className="shrink-0 text-[0.8125rem] font-medium text-[var(--app-text-muted)]">
                                       {copy.facetLabels[src.facet]}
                                     </span>
                                   </button>
@@ -821,7 +818,7 @@ export default function PortfolioChat() {
           >
             <label
               htmlFor="portfolio-chat-input"
-              className="block text-xs font-medium text-[var(--app-text-muted)]"
+              className="block text-[0.8125rem] font-medium text-[var(--app-text-muted)]"
             >
               {copy.inputLabel}
             </label>
@@ -840,7 +837,7 @@ export default function PortfolioChat() {
                   }
                 }}
                 placeholder={copy.inputPlaceholder}
-                className="flex-1 resize-none rounded-[12px] border-[1.5px] border-[var(--app-field-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
+                className="flex-1 resize-none rounded-[12px] border border-[var(--app-field-border)] bg-[var(--app-surface-raised)] px-3 py-2 text-sm text-[var(--app-text)] placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
               />
               {isStreaming ? (
                 <button
@@ -848,7 +845,7 @@ export default function PortfolioChat() {
                   onClick={stopStreaming}
                   aria-label={copy.stopLabel}
                   title={copy.stopLabel}
-                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-surface-raised)] text-[var(--app-pop-text)] hover:bg-[var(--app-pop-soft)] cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border border-[var(--app-border-strong)] bg-[var(--app-surface-raised)] text-[var(--app-pop-text)] hover:bg-[var(--app-pop-soft)] cursor-pointer shrink-0"
                 >
                   <Square className="h-4 w-4 fill-current" aria-hidden="true" />
                 </button>
@@ -858,14 +855,14 @@ export default function PortfolioChat() {
                   disabled={input.trim().length === 0}
                   aria-label={copy.sendLabel}
                   title={copy.sendLabel}
-                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-[var(--app-text)] bg-[var(--app-pop)] text-[var(--app-on-pop)] shadow-[3px_3px_0_var(--app-shade)] hover:shadow-[4px_4px_0_var(--app-shade)] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed active:scale-[0.97] transition-transform cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[12px] bg-[var(--app-pop)] text-[var(--app-on-pop)] hover:bg-[var(--app-pop-text)] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-px shrink-0"
                 >
                   <SendHorizontal className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-[0.7rem] text-[var(--app-text-muted)]">
+            <div className="flex items-center justify-between gap-2 text-[0.8125rem] text-[var(--app-text-muted)]">
               <span>{copy.contactFallback}</span>
               <a
                 href="mailto:ridloabdullahulinnuha543@gmail.com"

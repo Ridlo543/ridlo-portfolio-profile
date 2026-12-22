@@ -22,14 +22,14 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "machine learning",
       "automation",
       "otomasi",
-      "241+",
-      "292+",
+      "253+",
+      "307+",
       "20000+",
       "20.000+",
       "110+",
       "3.81",
-      "2.7 tahun",
-      "2.7 years",
+      "3 tahun",
+      "3 years",
       "ringkasan",
       "summary",
       "bio",
@@ -37,11 +37,11 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "プロフィール",
     ],
     content:
-      "Ridlo Abdullah Ulinnuha (GitHub: Ridlo543) is a Software Engineer specializing in full-stack web applications, applied machine learning, RAG systems, and workflow automation. He has 2.7+ years of production engineering experience (since April 2024), with 241+ merged pull requests in the main Neo Edukasi repository (292+ merged PRs across all repositories), serving 20,000+ registered users across 20+ Indonesian cities. He graduated in October 2026 with a Bachelor of Computer Science (S1 Informatika) from Universitas Sebelas Maret (UNS) with a 3.81/4.00 GPA, taught 110+ university students as a Teaching Assistant, and built live AI products including AinyStudy and DocExtract.",
+      "Ridlo Abdullah Ulinnuha (GitHub: Ridlo543) is a Software Engineer specializing in full-stack web applications, applied machine learning, RAG systems, and workflow automation. He is currently a Software Engineer at Megumi Soft Inc. (Tokyo, remote, since December 2026). Before that he spent 3 years at Neo Edukasi (January 2024 to December 2026), with 253+ merged pull requests in its main repository (307+ merged PRs across all repositories), on a platform with 20,000+ registered users across 20+ Indonesian cities. He graduated in October 2026 with a Bachelor of Computer Science (S1 Informatika) from Universitas Sebelas Maret (UNS) with a 3.81/4.00 GPA, taught 110+ university students as a Teaching Assistant, and built live AI products including AinyStudy and DocExtract.",
     snippet: {
-      id: "Ringkasan profil, 241+ PR produksi, 20.000+ pengguna, IPK 3.81 UNS",
-      en: "Profile summary: 241+ production PRs, 20,000+ users, 3.81 GPA at UNS",
-      ja: "プロフィール概要：本番PR 241件以上、登録ユーザー20,000人以上、UNS GPA 3.81",
+      id: "Ringkasan profil, 253+ PR produksi, 20.000+ pengguna, IPK 3.81 UNS",
+      en: "Profile summary: 253+ production PRs, 20,000+ users, 3.81 GPA at UNS",
+      ja: "プロフィール概要：本番PR 253件以上、登録ユーザー20,000人以上、UNS GPA 3.81",
     },
     action: {
       type: "tab",
@@ -71,7 +71,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "何ができる",
     ],
     content:
-      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 5 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 18 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
+      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 6 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 19 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
     snippet: {
       id: "Peran asisten portofolio Ridlo & cakupan data terverifikasi",
       en: "Portfolio assistant role and verified knowledge scope",
@@ -129,7 +129,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "勤務形態",
     ],
     content:
-      "Ridlo is based in Surakarta, Central Java, Indonesia (WIB / UTC+7) and is open to full-time, contract, and remote engineering roles, as well as relocation across Indonesia, Malaysia, Singapore, or international roles with visa sponsorship. Spoken languages: Indonesian (native) and English (professional written, conversational spoken). Direct contact: email ridloabdullahulinnuha543@gmail.com, GitHub https://github.com/Ridlo543, LinkedIn https://www.linkedin.com/in/ridlo-abdullah-ulinnuha/, Portfolio https://ridlo-portfolio-profile.vercel.app/. Downloadable CVs are available in English (/cv/ridlo-software-engineer-en.pdf) and Indonesian (/cv/ridlo-software-engineer-id.pdf).",
+      "Ridlo is based in Surakarta, Central Java, Indonesia (WIB / UTC+7) and is open to full-time, contract, and remote engineering roles, as well as relocation across Indonesia, Malaysia, Singapore, or international roles with visa sponsorship. Spoken languages: Indonesian (native) and English (professional written, conversational spoken; TOEIC Listening & Reading 755, tested December 1, 2026). Direct contact: email ridloabdullahulinnuha543@gmail.com, GitHub https://github.com/Ridlo543, LinkedIn https://www.linkedin.com/in/ridlo-abdullah-ulinnuha/, Portfolio https://ridlo-portfolio-profile.vercel.app/. Downloadable CVs are available in English (/cv/ridlo-software-engineer-en.pdf) and Indonesian (/cv/ridlo-software-engineer-id.pdf).",
     snippet: {
       id: "Surakarta (UTC+7), terbuka full-time/kontrak/remote & relokasi visa, Email & CV",
       en: "Surakarta (UTC+7), open to full-time/contract/remote & visa relocation, Email & CV",
@@ -249,7 +249,9 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "vae",
       "dct",
       "lora",
-      "fine-tuning",
+      "regenerasi",
+      "regeneration",
+      "digilib",
       "pytorch",
       "majority vote",
       "redundant embedding",
@@ -258,7 +260,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "論文",
     ],
     content:
-      "Ridlo's undergraduate thesis (Skripsi S1 at UNS, defended October 5, 2026 with defense score 83.47 / A-) researched robust digital watermarking in generative image models: embedding Discrete Cosine Transform (DCT) watermarks inside a Variational Autoencoder (VAE) latent space and testing bit survival against LoRA fine-tuning attacks in PyTorch. Using redundant embedding and majority voting improved watermark bit resilience. He built a Next.js evaluation dashboard (https://dashboard-latent-waterwark.vercel.app/), a FastAPI live embedding demo deployable on Modal, and published the evidence dataset on Hugging Face (ridloau543/watermark-latent-citra-bukti).",
+      "Ridlo's undergraduate thesis (Skripsi S1 at UNS, defended October 5, 2026 with defense score 83.47 / A-) researched robust digital watermarking in generative image models: embedding Discrete Cosine Transform (DCT) watermarks inside a Variational Autoencoder (VAE) latent space and testing bit survival against regeneration by LoRA-adapted Stable Diffusion v1.5 models. On 500 WikiArt images across eight style classes, five redundant copies with a majority vote reached a mean Bit Accuracy Rate of 81.35% (5.38 percentage points above a single copy) and a Watermark Detection Rate of 97.2%; extraction still needs the reference latent (non-blind). The thesis record is public at https://digilib.uns.ac.id/dokumen/detail/1010518/Peningkatan-Ketahanan-Watermarking-DCT-pada-Ruang-Laten-VAE-terhadap-Serangan-Regenerasi-Model-Difusi-ber-LoRA-melalui-Redundant-Embedding-dan-Majority-Vote. He built a Next.js evaluation dashboard (https://dashboard-latent-waterwark.vercel.app/), a FastAPI live embedding demo deployable on Modal, and published the evidence dataset on Hugging Face (ridloau543/watermark-latent-citra-bukti).",
     snippet: {
       id: "Skripsi S1 UNS (nilai sidang 83.47/A-): watermark DCT di latent space VAE vs serangan LoRA",
       en: "UNS BSc thesis (defense 83.47/A-): DCT watermark in VAE latent space vs LoRA attacks",
@@ -269,6 +271,26 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       tab: "projects",
       itemId: "latent-watermark",
       label: { id: "Lihat Proyek Skripsi", en: "View Thesis Project", ja: "卒業研究を見る" },
+    },
+  },
+  {
+    id: "exp:megumi-soft",
+    facet: "experience",
+    title: "Software Engineer at Megumi Soft Inc. (Tokyo, remote)",
+    priority: 1.1,
+    keywords: ["megumi", "megumi soft", "tokyo", "jepang", "japan", "ruby on rails", "rails", "ruby", "ticketing", "pekerjaan saat ini", "sekarang", "current job", "des 2026", "dec 2026", "現職", "東京"],
+    content:
+      "Software Engineer (remote contractor) at Megumi Soft Inc., Tokyo, Japan (December 2026 – present). Ships Ruby on Rails and TypeScript features on a ticketing platform: submit guards while uploads are pending, responsive Markdown image sizing, and a modal preview, backed by TypeScript, Rails, and Playwright tests.",
+    snippet: {
+      id: "Software Engineer di Megumi Soft, Tokyo (remote, Des 2026–sekarang): Rails, TypeScript, Playwright",
+      en: "Software Engineer at Megumi Soft, Tokyo (remote, Dec 2026–present): Rails, TypeScript, Playwright",
+      ja: "Megumi Soft（東京・リモート、2026年12月〜現在）：Rails・TypeScript・Playwright",
+    },
+    action: {
+      type: "tab",
+      tab: "experience",
+      itemId: "megumi-soft",
+      label: { id: "Lihat Pengalaman", en: "View Experience", ja: "経歴を見る" },
     },
   },
   {
@@ -288,8 +310,8 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "mysql",
       "vue",
       "whatsapp",
-      "241+",
-      "292+",
+      "253+",
+      "307+",
       "20000+",
       "20.000+",
       "122 file",
@@ -307,11 +329,11 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "職歴",
     ],
     content:
-      "Web Developer at Neo Edukasi (CV. Cendekia Karya), Karanganyar, Indonesia (April 2024 – present). Main developer on a production Laravel, MySQL, and Vue private tutoring platform serving 20,000+ registered users across 20+ Indonesian cities. Delivered 241+ merged pull requests in the main repository (292+ across all repositories) covering tutor operations, scheduling, attendance, admin reporting, Flip Accept Payment gateway integration, prepaid/postpaid billing reconciliation, and automated WhatsApp reminders with incomplete-session error handling. Also shipped a 122-file security hardening release (stored XSS sanitization, reduced public route exposure, login brute-force protection), optimized MySQL queries/indexes/caches, and wrote feature tests.",
+      "Web Developer at Neo Edukasi (CV. Cendekia Karya), Karanganyar, Indonesia (April 2024 – December 2026). Main developer on a production Laravel, MySQL, and Vue private tutoring platform serving 20,000+ registered users across 20+ Indonesian cities. Delivered 253+ merged pull requests in the main repository covering tutor operations, scheduling, attendance, admin reporting, Flip Accept Payment gateway integration, prepaid/postpaid billing reconciliation, and automated WhatsApp reminders with incomplete-session error handling. Also shipped a 122-file security hardening release (stored XSS sanitization, reduced public route exposure, login brute-force protection), optimized MySQL queries/indexes/caches, and wrote feature tests.",
     snippet: {
-      id: "Web Developer Neo Edukasi (Apr 2024–sekarang): 241+ PR, 20.000+ user, Laravel/MySQL/Vue",
-      en: "Web Developer at Neo Edukasi (Apr 2024–present): 241+ PRs, 20,000+ users, Laravel/MySQL/Vue",
-      ja: "Neo Edukasi Web開発者（2024年4月〜現在）：PR 241件以上、ユーザー2万人以上",
+      id: "Web Developer Neo Edukasi (Apr 2024–Des 2026): 253+ PR, 20.000+ user, Laravel/MySQL/Vue",
+      en: "Web Developer at Neo Edukasi (Apr 2024–Dec 2026): 253+ PRs, 20,000+ users, Laravel/MySQL/Vue",
+      ja: "Neo Edukasi Web開発者（2024年4月〜2026年12月）：PR 253件以上、ユーザー2万人以上",
     },
     action: {
       type: "tab",
@@ -335,15 +357,15 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "tailwind",
       "landing page",
       "jan 2024",
-      "mar 2024",
+      "feb 2024",
       "インターン",
     ],
     content:
-      "Web Developer Intern at Neo Edukasi (CV. Cendekia Karya), Karanganyar, Indonesia (January 2024 – March 2024). Built and launched the company's marketing landing page using Astro, React, and Tailwind CSS, optimizing web asset loading and simplifying page navigation before transitioning into the full Web Developer role in April 2024.",
+      "Web Developer Intern at Neo Edukasi (CV. Cendekia Karya), Karanganyar, Indonesia (January 2, 2024 – February 29, 2024). Built and launched the company's marketing landing page using Astro, React, and Tailwind CSS, optimizing web asset loading and simplifying page navigation before transitioning into the full Web Developer role in April 2024.",
     snippet: {
-      id: "Magang Web Developer Neo Edukasi (Jan–Mar 2024): landing page Astro, React, Tailwind",
-      en: "Web Developer Intern at Neo Edukasi (Jan–Mar 2024): Astro, React, Tailwind landing page",
-      ja: "Neo Edukasi インターン（2024年1〜3月）：Astro・React・TailwindでLP構築",
+      id: "Magang Web Developer Neo Edukasi (Jan–Feb 2024): landing page Astro, React, Tailwind",
+      en: "Web Developer Intern at Neo Edukasi (Jan–Feb 2024): Astro, React, Tailwind landing page",
+      ja: "Neo Edukasi インターン（2024年1〜2月）：Astro・React・TailwindでLP構築",
     },
     action: {
       type: "tab",
@@ -486,17 +508,17 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "billing",
       "reconciliation",
       "20000+",
-      "241+",
+      "253+",
       "122 file",
       "app.neo-edukasi.com",
       "neo-edukasi.com",
     ],
     content:
-      "Neo Edukasi Education Platform (2024 – Present, in production at https://app.neo-edukasi.com/ and https://neo-edukasi.com/). A private tutoring platform serving 20,000+ registered users across 20+ Indonesian cities. Built with Laravel, PHP, MySQL, Vue, and WhatsApp API. Ridlo shipped 241+ merged PRs in the main repo (292+ across all repos) for tutor scheduling, attendance, admin reporting, Flip Accept Payment checkout & prepaid/postpaid billing reconciliation, MySQL query/index/cache optimization, feature tests, and a 122-file security hardening release.",
+      "Neo Edukasi Education Platform (2024 – 2026, in production at https://app.neo-edukasi.com/ and https://neo-edukasi.com/). A private tutoring platform serving 20,000+ registered users across 20+ Indonesian cities. Built with Laravel, PHP, MySQL, Vue, and WhatsApp API. Ridlo shipped 253+ merged PRs in the main repo for tutor scheduling, attendance, admin reporting, Flip Accept Payment checkout & prepaid/postpaid billing reconciliation, MySQL query/index/cache optimization, feature tests, and a 122-file security hardening release.",
     snippet: {
-      id: "Platform les privat produksi (20.000+ user, 241+ PR): Laravel, MySQL, Vue, Flip, WhatsApp",
-      en: "Production tutoring platform (20,000+ users, 241+ PRs): Laravel, MySQL, Vue, Flip, WhatsApp",
-      ja: "本番個別指導プラットフォーム（2万人以上、PR 241件以上）：Laravel・MySQL・Vue",
+      id: "Platform les privat produksi (20.000+ user, 253+ PR): Laravel, MySQL, Vue, Flip, WhatsApp",
+      en: "Production tutoring platform (20,000+ users, 253+ PRs): Laravel, MySQL, Vue, Flip, WhatsApp",
+      ja: "本番個別指導プラットフォーム（2万人以上、PR 253件以上）：Laravel・MySQL・Vue",
     },
     action: {
       type: "tab",
@@ -609,7 +631,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "dashboard-latent-waterwark.vercel.app",
     ],
     content:
-      "Latent Watermark Evaluation Platform (2026, live dashboard at https://dashboard-latent-waterwark.vercel.app/ and dataset at https://huggingface.co/datasets/ridloau543/watermark-latent-citra-bukti). Built for Ridlo's S1 thesis: embeds DCT watermarks in a VAE latent space using redundant embedding and majority voting to survive LoRA fine-tuning attacks. Includes a PyTorch/OpenCV pipeline, a FastAPI live embedding service deployable on Modal, and a Next.js dashboard visualizing surviving message bits per image.",
+      "Latent Watermark Evaluation Platform (2026, live dashboard at https://dashboard-latent-waterwark.vercel.app/ and dataset at https://huggingface.co/datasets/ridloau543/watermark-latent-citra-bukti). Built for Ridlo's S1 thesis: embeds DCT watermarks in a VAE latent space using redundant embedding and majority voting to survive regeneration by LoRA-adapted diffusion models. Includes a PyTorch/OpenCV pipeline, a FastAPI live embedding service deployable on Modal, and a Next.js dashboard visualizing surviving message bits per image.",
     snippet: {
       id: "Platform evaluasi watermark laten (PyTorch, FastAPI, Next.js, dataset Hugging Face)",
       en: "Latent watermark evaluation platform (PyTorch, FastAPI, Next.js, Hugging Face dataset)",
@@ -650,7 +672,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "docextract.ainything.online",
     ],
     content:
-      "DocExtract (2026, live demo at https://docextract.ainything.online) is an automated document extraction pipeline for invoices, Coretax tax invoices (Faktur Pajak), and receipts into JSON, CSV, Coretax XML, and 71-column Accurate Online .xlsx. docTR reads page text and coordinates, then two Gemini models extract fields independently; a document auto-approves only when every extracted number is grounded on the page and totals reconcile. On 100 CORD test receipts, 55% auto-passed with 1 error among those 55. On the ID-B2B-150 Indonesian B2B benchmark (150 real documents), it achieved 0.975 header micro-F1, 0.997 line-item micro-F1, 80.7% exact document match (121/150), 100% exact on digital Coretax PDFs (17/17), 27/27 Invoice-Faktur Pajak reconciliation, and 0 amount/date/NPWP errors across 47/150 AUTO_APPROVED documents.",
+      "DocExtract (2026, live demo at https://docextract.ainything.online) is an automated document extraction pipeline for invoices, Coretax tax invoices (Faktur Pajak), and receipts into JSON, CSV, Coretax XML, and 71-column Accurate Online .xlsx. docTR reads page text and coordinates, then two Gemini models extract fields independently; a document auto-approves only when every extracted number is grounded on the page and totals reconcile. On a holdout of 340 receipts it had never seen, 23% passed without review, with about 1.3% of those wrong (1 of the 75 that could be checked). On the ID-B2B-150 Indonesian B2B benchmark (150 real documents), it achieved 0.975 header micro-F1, 0.997 line-item micro-F1, 80.7% exact document match (121/150), 100% exact on digital Coretax PDFs (17/17), 27/27 Invoice-Faktur Pajak reconciliation, and 0 amount/date/NPWP errors across 47/150 AUTO_APPROVED documents.",
     snippet: {
       id: "Otomasi ekstraksi invoice/struk/Faktur Pajak (docTR + dual Gemini, F1 0.997 line-item)",
       en: "Invoice/receipt/tax extraction (docTR + dual Gemini, 0.997 line-item micro-F1)",
@@ -1171,7 +1193,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
     id: "cert:overview",
     facet: "credential",
-    title: "Credentials & Certificates Overview (18 Verified Files)",
+    title: "Credentials & Certificates Overview (19 Verified Files)",
     priority: 1.05,
     keywords: [
       "sertifikat",
@@ -1182,24 +1204,43 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "credential",
       "ijazah",
       "lisensi",
-      "18",
+      "19",
       "daftar sertifikat",
       "semua sertifikat",
       "資格",
       "認定",
     ],
     content:
-      "Ridlo's portfolio includes 18 downloadable verified certificates and official letters across 4 categories: Career/Work Letters (Bangkit 2024 ML Completion & Graduation Letter, MSIB Kampus Merdeka, UNS Database TA & Statistics TA certificates), ML & Data (DeepLearning.AI TensorFlow Developer, DeepLearning.AI & Stanford ML Specialization, Linear Algebra for ML, Google Python, Dicoding AI/Python/Data Visualization/SQL), Web & Mobile (Progate Full Stack Bootcamp, IDCamp Front-End Intermediate, Dicoding Back-End/Front-End/Web/JS), and Cloud & Network (Alibaba Cloud Certified Developer, Cisco CCNAv7 Introduction to Networks, AWS Cloud Computing).",
+      "Ridlo's portfolio includes 19 downloadable verified certificates and official letters across 5 categories: Language (TOEIC Listening & Reading 755), Career/Work Letters (Bangkit 2024 ML Completion & Graduation Letter, MSIB Kampus Merdeka, UNS Database TA & Statistics TA certificates), ML & Data (DeepLearning.AI TensorFlow Developer, DeepLearning.AI & Stanford ML Specialization, Linear Algebra for ML, Google Python, Dicoding AI/Python/Data Visualization/SQL), Web & Mobile (Progate Full Stack Bootcamp, IDCamp Front-End Intermediate, Dicoding Back-End/Front-End/Web/JS), and Cloud & Network (Alibaba Cloud Certified Developer, Cisco CCNAv7 Introduction to Networks, AWS Cloud Computing).",
     snippet: {
-      id: "18 sertifikat & surat resmi terverifikasi (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
-      en: "18 verified certificates & official letters (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
-      ja: "18件の認定資格・公式証明書（Bangkit、TensorFlow、Alibaba Cloud、CCNAv7、UNS）",
+      id: "19 sertifikat & surat resmi terverifikasi (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
+      en: "19 verified certificates & official letters (Bangkit, TensorFlow, Alibaba Cloud, CCNAv7, UNS)",
+      ja: "19件の認定資格・公式証明書（Bangkit、TensorFlow、Alibaba Cloud、CCNAv7、UNS）",
     },
     action: {
       type: "tab",
       tab: "credentials",
       modal: "certs",
-      label: { id: "Lihat 18 Sertifikat", en: "See All 18 Certificates", ja: "全18件の資格を見る" },
+      label: { id: "Lihat 19 Sertifikat", en: "See All 19 Certificates", ja: "全19件の資格を見る" },
+    },
+  },
+  {
+    id: "cert:toeic",
+    facet: "credential",
+    title: "TOEIC Listening & Reading 755",
+    priority: 1.1,
+    keywords: ["toeic", "755", "english test", "skor bahasa inggris", "tes bahasa inggris", "sertifikat bahasa inggris", "english score", "english proficiency", "listening", "reading", "ets", "英語", "英語力"],
+    content:
+      "Ridlo scored 755 on the TOEIC Listening & Reading test (Listening 365, Reading 390), taken December 1, 2026 at PT International Test Center and valid until December 1, 2028. The score covers listening and reading only, not speaking or writing.",
+    snippet: {
+      id: "TOEIC Listening & Reading 755 (Listening 365, Reading 390), berlaku sampai Des 2028",
+      en: "TOEIC Listening & Reading 755 (Listening 365, Reading 390), valid until Dec 2028",
+      ja: "TOEIC L&R 755点（L365・R390）、2028年12月まで有効",
+    },
+    action: {
+      type: "tab",
+      tab: "credentials",
+      label: { id: "Lihat Skor TOEIC", en: "View TOEIC Score", ja: "TOEICスコアを見る" },
     },
   },
   {

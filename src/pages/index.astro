@@ -1,22 +1,26 @@
 ---
-// One screen on desktop (identity left, tabbed work right); a single column on phones.
+// One screen on desktop: who I am on the night panel, the work in tabs beside it. A single column on phones.
 import Layout from "../layouts/Layout.astro";
 import LanguageSwitch from "../components/home/bento/LanguageSwitch.astro";
 import ThemeSwitch from "../components/home/bento/ThemeSwitch.astro";
-import { bilingualProjects, bilingualExperiences, bilingualEducation } from "../i18n/content";
+import { bilingualProjects, bilingualExperiences, bilingualEducation, thesisUrl } from "../i18n/content";
 import { certificates } from "../data/certificateData.js";
 import { ui, defaultLang } from "../i18n/ui";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import ProjectCard from "../components/home/ProjectCard.astro";
 import CertCard from "../components/home/CertCard.astro";
 import CloseButton from "../components/home/CloseButton.astro";
+import FeaturedProject from "../components/home/FeaturedProject.astro";
 import MiniShinobi from "../components/MiniShinobi.astro";
+import ThesisFigure from "../components/home/ThesisFigure.astro";
+import { ShinobiIcon } from "../components/chat/ShinobiIcon";
 import PortfolioChat from "../components/chat/PortfolioChat";
 
 const t = ui[defaultLang];
 const lang = defaultLang;
 
-const featuredProjects = bilingualProjects.slice(0, 4);
+// Neo Edukasi shows the tutor job board (its second picture): the working product says more than its landing page.
+const [leadProject, ...otherFeatured] = bilingualProjects.slice(0, 4);
 // Four certificates that say the most about the work, in this order.
 const featuredTitles = [
   "Alibaba Cloud Certified Developers",
@@ -50,6 +54,7 @@ const stack: { key: GroupKey; wide?: boolean; tools: Tool[] }[] = [
       { name: "MySQL", logo: "mysql", ink: true },
       { name: "PostgreSQL", logo: "postgres" },
       { name: "Vue", logo: "vue" },
+      { name: "Ruby on Rails" },
       { name: "Next.js", logo: "nextjs", ink: true },
       { name: "React", logo: "react" },
       { name: "TypeScript", logo: "typescript" },
@@ -109,225 +114,181 @@ const stack: { key: GroupKey; wide?: boolean; tools: Tool[] }[] = [
   },
 ];
 
-const quietBtn =
-  "sakuga-btn-secondary w-full py-2.5 text-sm font-semibold cursor-pointer";
-const tabBase =
-  "workspace-tab-btn relative z-10 inline-flex items-baseline gap-1.5 pb-2.5 pt-0.5 transition-colors cursor-pointer shrink-0";
-const metrics = [
-  { value: "241+", key: "about.metric1.desc" as const },
-  { value: t["about.metric4.value"], valueKey: "about.metric4.value" as const, key: "about.metric4.desc" as const },
-  { value: "110+", key: "about.metric2.desc" as const },
-  { value: "3.81", key: "about.metric3.desc" as const },
+const toeicSheet = "/certificates/preview/toeic-listening-reading-755";
+const facts = [
+  { value: t["fact.years.value"], valueKey: "fact.years.value" as const, key: "fact.years" as const },
+  { value: "253+", key: "fact.prs" as const },
+  { value: "3.81", key: "fact.gpa" as const },
+  { value: "755", key: "fact.toeic" as const },
 ];
+const tabs = [
+  { id: "projects", key: "nav.projects" },
+  { id: "experience", key: "nav.experience" },
+  { id: "credentials", key: "nav.credentials" },
+  { id: "stack", key: "nav.skills" },
+] as const;
 ---
 
 <Layout
   title="Ridlo Abdullah Ulinnuha - Software Engineer"
-  description="Software engineer for web, machine learning and automation. 241+ merged pull requests on Neo Edukasi, a tutoring platform with 20,000+ registered users; AinyStudy, a RAG tutor; and thesis research on latent watermarks."
+  description="Software engineer at Megumi Soft (Tokyo, remote). 3 years on Neo Edukasi, a Laravel tutoring platform with 20,000+ registered users; AinyStudy, a RAG tutor; and a thesis on latent watermarks."
 >
-  <main class="w-full max-w-7xl mx-auto p-4 pb-20 sm:p-6 sm:pb-20 lg:px-8 lg:py-5 [@media(min-height:760px)]:lg:py-7 lg:h-screen lg:overflow-hidden relative z-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-    <aside class="min-w-0 lg:col-span-5 flex flex-col gap-3 [@media(min-height:760px)]:gap-5 lg:overflow-y-auto lg:pr-2">
-      <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-[var(--app-border)] shrink-0">
-        <p class="min-w-0 inline-flex items-center gap-2 text-xs text-[var(--app-text-muted)]">
-          <span class="h-2 w-2 rounded-full bg-[var(--app-pop)]" aria-hidden="true"></span>
-          <span data-i18n="intro.available">{t["intro.available"]}</span>
-        </p>
-        <div class="flex items-center gap-2">
+  <main class="lg:grid lg:h-screen lg:grid-cols-[minmax(23rem,38%)_minmax(0,1fr)] lg:overflow-hidden">
+    <aside class="home-aside night flex lg:my-3 lg:ml-3 lg:rounded-[26px] min-w-0 flex-col px-4 sm:px-8 lg:overflow-y-auto">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-2">
+          <MiniShinobi />
+          <p class="speech" data-i18n="intro.available">{t["intro.available"]}</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
           <LanguageSwitch />
           <ThemeSwitch />
         </div>
       </div>
 
-      <div class="lg:mt-1 [@media(min-height:760px)]:lg:mt-3 lg:mb-auto space-y-3 [@media(min-height:760px)]:space-y-5">
-        <div class="relative pt-12 space-y-1.5 [@media(min-height:760px)]:space-y-2">
-          <MiniShinobi />
-          <h1 class="text-3xl sm:text-4xl [@media(min-height:760px)]:text-[2.65rem] font-extrabold text-[var(--app-text)] tracking-tight leading-[1.06]">
-            Ridlo Abdullah Ulinnuha
-          </h1>
-          <p class="text-sm sm:text-base font-medium text-[var(--app-accent)]" data-i18n="intro.subtitle">
-            {t["intro.subtitle"]}
-          </p>
-          <p class="text-sm leading-snug [@media(min-height:760px)]:leading-relaxed text-[var(--app-text-muted)] max-w-[52ch]" data-i18n="intro.bio">
-            {t["intro.bio"]}
-          </p>
-        </div>
-
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-2.5 [@media(min-height:760px)]:gap-y-4 border-t border-[var(--app-border)] pt-3.5 [@media(min-height:760px)]:pt-5">
-          {metrics.map((m) => (
-            <div>
-              <dt class="sr-only" data-i18n={m.key}>{t[m.key]}</dt>
-              <dd>
-                <span class="block font-mono text-2xl [@media(min-height:760px)]:text-3xl font-bold tracking-tight text-[var(--app-text)]" data-i18n={m.valueKey}>{m.value}</span>
-                <span class="block text-xs text-[var(--app-text-muted)] mt-0.5" aria-hidden="true" data-i18n={m.key}>{t[m.key]}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <div class="lg:my-auto">
+        <h1>Ridlo Abdullah Ulinnuha</h1>
+        <p class="mt-2 text-lg leading-snug text-[var(--app-accent)]" data-i18n="intro.subtitle">{t["intro.subtitle"]}</p>
+        <p class="mt-3 max-w-[60ch] text-base leading-normal text-[var(--app-text-muted)]" data-i18n="intro.bio">{t["intro.bio"]}</p>
       </div>
 
-      <div class="space-y-3 shrink-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="/cv/ridlo-software-engineer-en.pdf"
-            download
-            data-sakuga-btn="primary"
-            class="sakuga-btn-primary flex-1 inline-flex items-center justify-center font-bold px-3 py-2 text-sm"
-            data-i18n="cv.en"
-          >{t["cv.en"]}</a>
-          <a
-            href="/cv/ridlo-software-engineer-id.pdf"
-            download
-            data-sakuga-btn="secondary"
-            class="sakuga-btn-secondary flex-1 inline-flex items-center justify-center font-semibold px-3 py-2 text-sm"
-            data-i18n="cv.id"
-          >{t["cv.id"]}</a>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--app-text-muted)]">
-          <div class="flex items-center gap-4">
-            <a href="https://github.com/Ridlo543" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[var(--app-accent)] transition-colors">
-              <FaGithub className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/ridlo-abdullah-ulinnuha/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[var(--app-accent)] transition-colors">
-              <FaLinkedinIn className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
-            <a href="mailto:ridloabdullahulinnuha543@gmail.com" class="hover:text-[var(--app-accent)] transition-colors" data-i18n="intro.email">{t["intro.email"]}</a>
+      <dl class="grid grid-cols-2 gap-x-5 gap-y-3 xl:grid-cols-4">
+        {facts.map((f) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="text-[0.8125rem] leading-snug text-[var(--app-text-muted)]" data-i18n={f.key}>{t[f.key]}</dt>
+            <dd class="whitespace-nowrap text-2xl font-semibold tabular-nums tracking-tight" data-i18n={f.valueKey}>{f.value}</dd>
           </div>
-          <span class="text-xs text-[var(--app-text-soft)]" data-i18n="intro.shortLocation">{t["intro.shortLocation"]}</span>
+        ))}
+      </dl>
+
+      <div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/cv/ridlo-software-engineer-id.pdf" download data-sakuga-btn="primary" class="btn btn--primary flex-1 whitespace-nowrap" data-cv="main" data-i18n="cv.download">{t["cv.download"]}</a>
+          <a href="mailto:ridloabdullahulinnuha543@gmail.com" data-sakuga-btn="secondary" class="btn flex-1" data-i18n="intro.email">{t["intro.email"]}</a>
+        </div>
+        <div class="mt-1 flex flex-wrap items-center gap-x-5">
+          <a href="/cv/ridlo-software-engineer-en.pdf" download class="action-link action-link--quiet" data-cv="other" data-i18n="cv.other">{t["cv.other"]}</a>
+          <a href="https://github.com/Ridlo543" target="_blank" rel="noopener noreferrer" class="action-link action-link--quiet gap-1.5"><FaGithub className="h-4 w-4" aria-hidden="true" />GitHub</a>
+          <a href="https://www.linkedin.com/in/ridlo-abdullah-ulinnuha/" target="_blank" rel="noopener noreferrer" class="action-link action-link--quiet gap-1.5"><FaLinkedinIn className="h-4 w-4" aria-hidden="true" />LinkedIn</a>
         </div>
       </div>
+
+      <ThesisFigure />
     </aside>
 
-    <section class="sakuga-panel min-w-0 lg:col-span-7 flex flex-col h-full bg-[var(--app-surface)]/95 backdrop-blur-md p-4 sm:p-5 lg:overflow-hidden relative">
-      <div class="flex items-center justify-between gap-3 border-b-[1.5px] border-[var(--app-border)] shrink-0">
-        <nav class="relative flex items-center gap-5 text-sm overflow-x-auto overflow-y-hidden" data-tab-nav data-i18n-aria="nav.ariaLabel" aria-label={t["nav.ariaLabel"]}>
-          <span data-tab-indicator aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-[var(--app-pop)]"></span>
-          <button type="button" data-tab-btn="projects" aria-pressed="true" class={`${tabBase} font-bold text-[var(--app-text)]`}>
-            <span data-i18n="nav.projects">{t["nav.projects"]}</span>
-            <span class="font-mono text-xs text-[var(--app-pop)]">{bilingualProjects.length}</span>
-          </button>
-          <button type="button" data-tab-btn="experience" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-            <span data-i18n="nav.experience">{t["nav.experience"]}</span>
-          </button>
-          <button type="button" data-tab-btn="credentials" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-            <span data-i18n="nav.credentials">{t["nav.credentials"]}</span>
-            <span class="font-mono text-xs text-[var(--app-text-soft)]">{certificates.length}</span>
-          </button>
-          <button type="button" data-tab-btn="stack" aria-pressed="false" class={`${tabBase} font-medium text-[var(--app-text-muted)] hover:text-[var(--app-text)]`}>
-            <span data-i18n="nav.skills">{t["nav.skills"]}</span>
-          </button>
+    <section class="flex min-w-0 flex-col pb-20 lg:h-screen lg:pb-0">
+      <div class="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--app-border)] px-4 sm:px-8 lg:pt-3 xl:px-10">
+        <nav data-tab-nav class="relative flex w-full justify-between gap-3 sm:w-auto sm:justify-start sm:gap-7" data-i18n-aria="nav.ariaLabel" aria-label={t["nav.ariaLabel"]}>
+          <span data-tab-indicator aria-hidden="true" class="tab-line"></span>
+          {tabs.map((tab, i) => (
+            <button type="button" class="tab" data-tab-btn={tab.id} aria-pressed={i === 0 ? "true" : "false"} data-i18n={tab.key}>{t[tab.key]}</button>
+          ))}
         </nav>
-        <button
-          id="btn-open-chat-desktop"
-          type="button"
-          data-sakuga-btn="secondary"
-          aria-haspopup="dialog"
-          class="hidden lg:inline-flex items-center gap-2 shrink-0 mb-1.5 px-3 py-1.5 min-h-[44px] rounded-[10px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface-raised)] hover:border-[var(--app-pop)] text-xs font-semibold text-[var(--app-text)] transition-colors cursor-pointer"
-        >
-          <span class="h-2 w-2 rounded-full bg-[var(--app-pop)]" aria-hidden="true"></span>
+        <button id="btn-open-chat-desktop" type="button" data-sakuga-btn="secondary" aria-haspopup="dialog" class="btn mb-2 hidden shrink-0 lg:inline-flex">
+          <ShinobiIcon className="h-6 w-7" />
           <span data-i18n="chat.trigger">{t["chat.trigger"]}</span>
-          <kbd class="font-mono text-[0.65rem] text-[var(--app-text-muted)] border border-[var(--app-border)] rounded px-1 bg-[var(--app-surface)]">Ctrl K</kbd>
+          <kbd class="hidden font-sans text-[0.8125rem] font-normal text-[var(--app-text-muted)] xl:inline">Ctrl K</kbd>
         </button>
       </div>
 
-      <div class="flex-1 lg:overflow-y-auto mt-4 pr-1.5">
-        <div id="tab-panel-projects" class="space-y-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard project={project} />
-          ))}
-          <button id="btn-open-projects-modal" type="button" data-sakuga-btn="secondary" class={quietBtn} data-i18n="projects.viewAllBtn" data-i18n-count={bilingualProjects.length}>
-            {t["projects.viewAllBtn"].replace("{count}", String(bilingualProjects.length))}
-          </button>
-        </div>
+      <div class="home-scroll min-h-0 flex-1 px-4 sm:px-8 lg:overflow-y-auto xl:px-10" data-tab-scroll>
+        <div class="mx-auto max-w-[68rem]">
+          <div id="tab-panel-projects">
+            <FeaturedProject project={leadProject} shot={1} lead />
+            <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+              {otherFeatured.map((project) => <FeaturedProject project={project} shot={0} />)}
+            </div>
+            <button id="btn-open-projects-modal" type="button" data-sakuga-btn="secondary" class="btn w-full" data-i18n="projects.viewAllBtn" data-i18n-count={bilingualProjects.length}>
+              {t["projects.viewAllBtn"].replace("{count}", String(bilingualProjects.length))}
+            </button>
+          </div>
 
-        <div id="tab-panel-experience" class="hidden">
-          <ol class="space-y-5 pl-4 border-l border-[var(--app-border)] ml-1">
+          <ol id="tab-panel-experience" class="hidden">
             {bilingualExperiences.map((exp) => (
-              <li class="relative space-y-1" data-experience-item={exp.id}>
-                <span class="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--app-pop)] bg-[var(--app-surface)]" aria-hidden="true"></span>
-                <div class="flex flex-wrap items-baseline justify-between gap-x-3 text-xs">
-                  <span class="font-medium text-[var(--app-accent)]" data-exp-field="badge">{exp.badge[lang]}</span>
-                  <span class="font-mono text-[var(--app-text-soft)]" data-exp-field="time">{exp.time[lang]}</span>
+              <li class="experience-item grid gap-x-6 border-t border-[var(--app-border)] first:border-t-0 first:pt-0 sm:grid-cols-[9.5rem_minmax(0,1fr)]" data-experience-item={exp.id}>
+                <p class="text-sm leading-6 text-[var(--app-text-muted)]">
+                  <span class="block tabular-nums" data-exp-field="time">{exp.time[lang]}</span>
+                </p>
+                <div>
+                  <div class="experience-head">
+                    <h3 class="text-base font-semibold leading-6" data-exp-field="role">{exp.role[lang]}</h3>
+                    <p class="text-sm">{exp.organization}, {exp.location}</p>
+                  </div>
+                  <p class="max-w-[80ch] text-[var(--app-text-muted)]" data-exp-field="description">{exp.description[lang]}</p>
                 </div>
-                <h3 class="text-base font-semibold text-[var(--app-text)]" data-exp-field="role">{exp.role[lang]}</h3>
-                <p class="text-xs text-[var(--app-text-soft)]">{exp.organization} · {exp.location}</p>
-                <p class="text-sm text-[var(--app-text-muted)] leading-relaxed pt-0.5" data-exp-field="description">{exp.description[lang]}</p>
               </li>
             ))}
           </ol>
-        </div>
 
-        <div id="tab-panel-credentials" class="hidden space-y-5">
-          <div class="p-4 rounded-[16px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/75 space-y-1.5" data-education-card>
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="text-xs font-medium text-[var(--app-accent)]" data-i18n="edu.degree">{t["edu.degree"]}</span>
-                <h3 class="text-base font-semibold text-[var(--app-text)] mt-0.5" data-edu-field="title">{bilingualEducation.title[lang]}</h3>
-                <p class="text-xs text-[var(--app-text-soft)]">
-                  <span data-edu-field="institution">{bilingualEducation.institution[lang]}</span>
-                  <span> · </span>
-                  <span data-edu-field="period">{bilingualEducation.period[lang]}</span>
-                </p>
+          <div id="tab-panel-credentials" class="hidden">
+            <div class="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-8">
+              <div class="degree">
+                <div data-education-card>
+                  <h3 class="text-xl font-semibold leading-snug" data-edu-field="title">{bilingualEducation.title[lang]}</h3>
+                  <p class="mt-0.5 text-[0.9375rem]"><span data-edu-field="institution">{bilingualEducation.institution[lang]}</span>, <span class="tabular-nums" data-edu-field="period">{bilingualEducation.period[lang]}</span></p>
+                  <p class="text-[0.9375rem] font-semibold tabular-nums" data-edu-field="gpa">{bilingualEducation.gpa[lang]}</p>
+                </div>
+                <div>
+                  <h3 class="text-base font-semibold" data-i18n="thesis.heading">{t["thesis.heading"]}</h3>
+                  <p class="mt-0.5 text-[0.9375rem] leading-normal" data-i18n="thesis.title">{t["thesis.title"]}</p>
+                  <p class="mt-1.5 text-[0.9375rem] leading-normal text-[var(--app-text-muted)]" data-i18n="thesis.result">{t["thesis.result"]}</p>
+                  <a href={thesisUrl} target="_blank" rel="noopener noreferrer" class="action-link" data-i18n="thesis.link">{t["thesis.link"]}</a>
+                </div>
               </div>
-              <span class="font-mono text-sm font-semibold text-[var(--app-text)] whitespace-nowrap" data-edu-field="gpa">{bilingualEducation.gpa[lang]}</span>
+              <div class="toeic self-start rounded-[18px] border border-[var(--app-border)] bg-[var(--app-surface)]" data-shot-group>
+                <button type="button" data-shot data-full={`${toeicSheet}.webp`} data-w="1400" data-h="1981" data-title="TOEIC Listening & Reading 755" data-download="/certificates/toeic-755-masked.jpg" class="shot" data-i18n-aria="projects.enlarge" aria-label={t["projects.enlarge"]}>
+                  <img src={`${toeicSheet}-480.webp`} alt={t["toeic.alt"]} data-i18n-alt="toeic.alt" width="480" height="679" />
+                </button>
+                <div class="flex min-w-0 flex-1 flex-col items-start">
+                  <h3 class="text-base font-semibold" data-i18n="toeic.heading">{t["toeic.heading"]}</h3>
+                  <p class="mt-1 text-3xl font-semibold tabular-nums tracking-tight">TOEIC 755</p>
+                  <p class="text-[0.9375rem]" data-i18n="toeic.score">{t["toeic.score"]}</p>
+                  <p class="mt-1.5 text-sm leading-normal text-[var(--app-text-muted)]" data-i18n="toeic.valid">{t["toeic.valid"]}</p>
+                  <a href="/certificates/toeic-755-masked.jpg" download class="action-link mt-auto" data-i18n="certs.download">{t["certs.download"]}</a>
+                </div>
+              </div>
             </div>
-            <p class="text-sm text-[var(--app-text-muted)] leading-relaxed pt-1" data-edu-field="description">{bilingualEducation.description[lang]}</p>
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-4">
+                <h3 class="text-base font-semibold" data-i18n="certs.heading">{t["certs.heading"]}</h3>
+                <button id="btn-open-certs-modal" type="button" class="action-link" data-i18n="certs.viewAllBtn" data-i18n-count={certificates.length}>
+                  {t["certs.viewAllBtn"].replace("{count}", String(certificates.length))}
+                </button>
+              </div>
+              <ul class="cert-rows" data-shot-group>
+                {featuredCerts.map((cert) => <CertCard cert={cert} />)}
+              </ul>
+            </div>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="flex items-baseline justify-between text-xs text-[var(--app-text-soft)]">
-              <h3 class="text-sm font-semibold text-[var(--app-text)]" data-i18n="certs.heading">{t["certs.heading"]}</h3>
-              <span data-i18n="certs.count" data-i18n-count={certificates.length}>{t["certs.count"].replace("{count}", String(certificates.length))}</span>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-2.5">
-              {featuredCerts.map((cert) => <CertCard cert={cert} />)}
-            </div>
-            <button id="btn-open-certs-modal" type="button" data-sakuga-btn="secondary" class={quietBtn} data-i18n="certs.viewAllBtn" data-i18n-count={certificates.length}>
-              {t["certs.viewAllBtn"].replace("{count}", String(certificates.length))}
-            </button>
-          </div>
-        </div>
-
-        <div id="tab-panel-stack" class="hidden">
-          <div class="grid sm:grid-cols-2 gap-3">
+          <dl id="tab-panel-stack" class="hidden">
             {stack.map((group) => (
-              <div class:list={["p-4 rounded-[16px] border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface-raised)]/75 space-y-3", group.wide && "sm:col-span-2"]}>
-                <h3 class="text-sm font-semibold text-[var(--app-text)]" data-i18n={group.key}>{t[group.key]}</h3>
-                <ul class="flex flex-wrap gap-1.5">
-                  {group.tools.map((tool) => {
-                    const Tag = tool.href ? "a" : "span";
-                    return (
-                      <li>
-                        <Tag
-                          href={tool.href}
-                          target={tool.href ? "_blank" : undefined}
-                          rel={tool.href ? "noopener noreferrer" : undefined}
-                          class:list={[
-                            "inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1 text-xs text-[var(--app-text)]",
-                            tool.href && "hover:border-[var(--app-accent)] transition-colors",
-                          ]}
-                        >
-                          {tool.logo && (
-                            <img src={`/icons/tech/${tool.logo}.svg`} alt="" width="16" height="16" loading="lazy" class:list={["h-4 w-4 object-contain", tool.ink && "logo-ink"]} />
-                          )}
-                          <span>{tool.name}</span>
-                          {tool.own && <span class="text-[var(--app-accent)]" data-i18n="skills.own">{t["skills.own"]}</span>}
-                        </Tag>
+              <div class="grid gap-x-6 gap-y-2 border-t border-[var(--app-border)] py-4 first:border-t-0 first:pt-0 sm:grid-cols-[10.5rem_minmax(0,1fr)]">
+                <dt class="text-base font-semibold leading-6" data-i18n={group.key}>{t[group.key]}</dt>
+                <dd>
+                  <ul class="flex flex-wrap gap-x-6 gap-y-1.5">
+                    {group.tools.map((tool) => (
+                      <li class="inline-flex min-h-7 items-center gap-2 text-[0.9375rem]">
+                        {tool.logo && (
+                          <img src={`/icons/tech/${tool.logo}.svg`} alt="" width="18" height="18" class:list={["h-[18px] w-[18px] object-contain", tool.ink && "logo-ink"]} />
+                        )}
+                        {tool.href
+                          ? <a href={tool.href} target="_blank" rel="noopener noreferrer" class="-my-3 py-3 font-semibold text-[var(--app-accent)] hover:underline underline-offset-4">{tool.name}</a>
+                          : <span>{tool.name}</span>}
+                        {tool.own && <span class="text-sm text-[var(--app-text-muted)]" data-i18n="skills.own">{t["skills.own"]}</span>}
                       </li>
-                    );
-                  })}
-                </ul>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
   </main>
 
-  <dialog id="modal-all-projects" aria-labelledby="modal-projects-title" class="modal-shell p-0 rounded-[18px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] shadow-[6px_7px_0_var(--app-shade)] max-w-4xl w-[92vw] max-h-[88vh]">
+  <dialog id="modal-all-projects" aria-labelledby="modal-projects-title" class="modal-shell p-0 rounded-[14px] max-w-4xl w-[92vw] max-h-[88vh]">
     <div class="p-4 sm:p-5 border-b border-[var(--app-border)] flex items-center justify-between gap-4 sticky top-0 bg-[var(--app-surface)] z-10">
       <div>
         <h2 id="modal-projects-title" class="text-lg font-semibold" data-i18n="projects.modalHeaderTitle">{t["projects.modalHeaderTitle"]}</h2>
@@ -335,12 +296,12 @@ const metrics = [
       </div>
       <CloseButton id="btn-close-projects-modal" />
     </div>
-    <div class="p-4 sm:p-6 overflow-y-auto max-h-[calc(88vh-88px)] space-y-3">
+    <div class="p-4 sm:p-6 overflow-y-auto max-h-[calc(88vh-88px)]">
       {bilingualProjects.map((project) => <ProjectCard project={project} />)}
     </div>
   </dialog>
 
-  <dialog id="modal-all-certs" aria-labelledby="modal-certs-title" class="modal-shell p-0 rounded-[18px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] shadow-[6px_7px_0_var(--app-shade)] max-w-4xl w-[92vw] max-h-[88vh]">
+  <dialog id="modal-all-certs" aria-labelledby="modal-certs-title" class="modal-shell p-0 rounded-[14px] max-w-4xl w-[92vw] max-h-[88vh]">
     <div class="p-4 sm:p-5 border-b border-[var(--app-border)] flex items-center justify-between gap-4 sticky top-0 bg-[var(--app-surface)] z-10">
       <div>
         <h2 id="modal-certs-title" class="text-lg font-semibold" data-i18n="certs.modalHeaderTitle">{t["certs.modalHeaderTitle"]}</h2>
@@ -348,24 +309,26 @@ const metrics = [
       </div>
       <CloseButton id="btn-close-certs-modal" />
     </div>
-    <div class="p-4 sm:p-6 overflow-y-auto max-h-[calc(88vh-88px)] grid sm:grid-cols-2 gap-3">
+    <ul class="p-4 sm:p-6 overflow-y-auto max-h-[calc(88vh-88px)] cert-grid" data-shot-group>
       {certificates.map((cert) => <CertCard cert={cert} />)}
-    </div>
+    </ul>
   </dialog>
 
   <dialog id="lightbox" data-i18n-aria="lightbox.ariaLabel" aria-label={t["lightbox.ariaLabel"]} class="lightbox p-0 bg-transparent text-white max-w-none max-h-none w-screen h-[100dvh] m-0">
     <div class="h-full w-full grid grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-6">
       <div class="flex items-center justify-between gap-4 text-sm">
-        <span class="font-mono text-xs text-white/60" data-lightbox-count></span>
-        <button type="button" data-lightbox-close class="rounded-md px-3 py-1.5 bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n="lightbox.close">{t["lightbox.close"]}</button>
+        <span class="text-sm tabular-nums text-white/75" data-lightbox-count></span>
+        <a data-lightbox-download download class="ml-auto inline-flex min-h-11 items-center rounded-[10px] bg-white px-4 font-semibold text-[#0c1530] hover:bg-[#e8eeff]" data-i18n="certs.download">{t["certs.download"]}</a>
+        <button type="button" data-lightbox-zoom aria-pressed="false" class="min-h-11 rounded-[10px] px-4 bg-white/10 hover:bg-white/20 aria-pressed:bg-white/30" data-i18n="lightbox.zoom">{t["lightbox.zoom"]}</button>
+        <button type="button" data-lightbox-close class="min-h-11 rounded-[10px] px-4 bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n="lightbox.close">{t["lightbox.close"]}</button>
       </div>
       <figure class="min-h-0 flex flex-col items-center justify-center gap-3">
         <img data-lightbox-img alt="" class="min-h-0 max-h-full max-w-full w-auto h-auto object-contain rounded-md shadow-2xl" />
         <figcaption data-lightbox-caption class="text-sm text-white/75 text-center max-w-[70ch]"></figcaption>
       </figure>
       <div class="flex items-center justify-center gap-2" data-lightbox-nav>
-        <button type="button" data-lightbox-prev class="rounded-md px-4 py-2 bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n-aria="lightbox.prev" aria-label={t["lightbox.prev"]}>&lsaquo;</button>
-        <button type="button" data-lightbox-next class="rounded-md px-4 py-2 bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n-aria="lightbox.next" aria-label={t["lightbox.next"]}>&rsaquo;</button>
+        <button type="button" data-lightbox-prev class="min-h-11 min-w-11 rounded-[10px] px-4 text-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n-aria="lightbox.prev" aria-label={t["lightbox.prev"]}>&lsaquo;</button>
+        <button type="button" data-lightbox-next class="min-h-11 min-w-11 rounded-[10px] px-4 text-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer" data-i18n-aria="lightbox.next" aria-label={t["lightbox.next"]}>&rsaquo;</button>
       </div>
     </div>
   </dialog>
@@ -373,7 +336,6 @@ const metrics = [
 
   <script>
     import {
-      animateTabIndicator,
       attachSquash,
       playPrimaryImpact,
       playSecondaryImpact,
@@ -385,61 +347,53 @@ const metrics = [
       const tabNav = document.querySelector<HTMLElement>("[data-tab-nav]");
       const tabIndicator = document.querySelector<HTMLElement>("[data-tab-indicator]");
       const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tab-btn]"));
-      const panels = ["projects", "experience", "credentials", "stack"].map((key) => [key, document.getElementById(`tab-panel-${key}`)] as const);
-      let activeIndex = 0;
-
-      const syncIndicator = (immediate = false) => {
-        const activeBtn = tabBtns[activeIndex];
-        if (tabNav && tabIndicator && activeBtn) {
-          animateTabIndicator(tabIndicator, activeBtn, tabNav, immediate);
-        }
+      const panels = tabBtns.map((btn) => document.getElementById(`tab-panel-${btn.dataset.tabBtn}`));
+      const scroller = document.querySelector<HTMLElement>("[data-tab-scroll]");
+      let active = 0;
+      const syncIndicator = () => {
+        if (!tabIndicator) return;
+        tabIndicator.style.left = `${tabBtns[active].offsetLeft}px`;
+        tabIndicator.style.width = `${tabBtns[active].offsetWidth}px`;
       };
-
-      syncIndicator(true);
-      window.addEventListener("resize", () => syncIndicator(true), { passive: true });
-      new MutationObserver(() => syncIndicator(true)).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["data-lang"],
-      });
-
-      tabBtns.forEach((btn, idx) => {
+      // fires once on observe, then whenever the font, the language or the window changes the width of the tabs
+      if (tabNav) {
+        const resized = new ResizeObserver(syncIndicator);
+        [tabNav, ...tabBtns].forEach((el) => resized.observe(el));
+      }
+      tabBtns.forEach((btn, i) => {
         btn.addEventListener("click", () => {
-          const target = btn.dataset.tabBtn;
-          const dir = idx >= activeIndex ? 1 : -1;
-          const changed = idx !== activeIndex;
-          activeIndex = idx;
-
-          tabBtns.forEach((b) => {
-            const on = b.dataset.tabBtn === target;
-            b.setAttribute("aria-pressed", String(on));
-            b.classList.toggle("text-[var(--app-text)]", on);
-            b.classList.toggle("font-bold", on);
-            b.classList.toggle("text-[var(--app-text-muted)]", !on);
-            b.classList.toggle("font-medium", !on);
-          });
-          panels.forEach(([key, panel]) => panel?.classList.toggle("hidden", key !== target));
-          syncIndicator(false);
+          const changed = i !== active;
+          active = i;
+          tabBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+          panels.forEach((panel, j) => panel?.classList.toggle("hidden", i !== j));
+          scroller?.scrollTo(0, 0);
+          syncIndicator();
           if (changed) {
-            playTabImpact(btn, dir);
+            playTabImpact(btn);
             window.dispatchEvent(new CustomEvent("sakuga:tab-change"));
           }
         });
       });
 
       document.querySelectorAll<HTMLElement>("[data-sakuga-btn]").forEach((el) => {
-        const kind = el.dataset.sakugaBtn;
-        const isPrimary = kind === "primary";
-        const sq = attachSquash(el, {
-          low: isPrimary ? 0.86 : 0.94,
-          popScale: isPrimary ? 1.06 : 1.03,
-          tiltDeg: 0,
-        });
+        const primary = el.dataset.sakugaBtn === "primary";
+        const squash = attachSquash(el, { low: primary ? 0.86 : 0.94, popScale: primary ? 1.06 : 1.03 });
         el.addEventListener("click", () => {
-          sq.triggerPop();
-          if (isPrimary) playPrimaryImpact(el);
+          squash.triggerPop();
+          if (primary) playPrimaryImpact(el);
           else playSecondaryImpact(el);
         });
       });
+
+      // The main CV button follows the page language: Indonesian on the Indonesian page, English on the others.
+      const syncCv = () => {
+        const id = document.documentElement.dataset.lang === "id";
+        document.querySelectorAll<HTMLAnchorElement>("[data-cv]").forEach((a) => {
+          a.href = `/cv/ridlo-software-engineer-${id === (a.dataset.cv === "main") ? "id" : "en"}.pdf`;
+        });
+      };
+      syncCv();
+      new MutationObserver(syncCv).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
 
       const openModal = (dialog: HTMLDialogElement | null) => {
         if (!dialog) return;
@@ -453,9 +407,10 @@ const metrics = [
       document.getElementById("btn-close-projects-modal")?.addEventListener("click", () => modalProjects?.close());
       document.getElementById("btn-close-certs-modal")?.addEventListener("click", () => modalCerts?.close());
 
-      document.querySelectorAll<HTMLButtonElement>("[data-shot]").forEach((btn) => {
+      document.querySelectorAll<HTMLButtonElement>("[data-open-project]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          playSparkle(btn);
+          openModal(modalProjects);
+          modalProjects?.querySelector(`[data-project-item="${btn.dataset.openProject}"]`)?.scrollIntoView({ block: "start" });
         });
       });
       // Lightbox: every [data-shot] button carries its project group and index.
@@ -463,6 +418,13 @@ const metrics = [
       const lbImg = lightbox?.querySelector<HTMLImageElement>("[data-lightbox-img]");
       const lbCaption = lightbox?.querySelector<HTMLElement>("[data-lightbox-caption]");
       const lbCount = lightbox?.querySelector<HTMLElement>("[data-lightbox-count]");
+      const lbDownload = lightbox?.querySelector<HTMLAnchorElement>("[data-lightbox-download]");
+      const lbZoom = lightbox?.querySelector<HTMLButtonElement>("[data-lightbox-zoom]");
+      const zoom = (on: boolean) => {
+        lightbox?.classList.toggle("is-zoomed", on);
+        lbZoom?.setAttribute("aria-pressed", String(on));
+      };
+      const toggleZoom = () => zoom(!lightbox?.classList.contains("is-zoomed"));
       const lbNav = lightbox?.querySelector<HTMLElement>("[data-lightbox-nav]");
       let group: HTMLButtonElement[] = [];
       let index = 0;
@@ -470,6 +432,7 @@ const metrics = [
 
       const show = (i: number) => {
         if (!lbImg || !group.length) return;
+        zoom(false);
         index = (i + group.length) % group.length;
         const btn = group[index];
         const thumb = btn.querySelector("img");
@@ -477,7 +440,11 @@ const metrics = [
         lbImg.width = Number(btn.dataset.w);
         lbImg.height = Number(btn.dataset.h);
         lbImg.alt = thumb?.alt ?? "";
-        if (lbCaption) lbCaption.textContent = thumb?.alt ?? "";
+        if (lbCaption) lbCaption.textContent = btn.dataset.title ?? thumb?.alt ?? "";
+        if (lbDownload) {
+          lbDownload.classList.toggle("invisible", !btn.dataset.download);
+          lbDownload.href = btn.dataset.download ?? "";
+        }
         if (lbCount) lbCount.textContent = group.length > 1 ? `${index + 1} / ${group.length}` : "";
         lbNav?.classList.toggle("invisible", group.length < 2);
       };
@@ -487,12 +454,15 @@ const metrics = [
           const scope = btn.closest("[data-shot-group]") ?? btn.parentElement ?? document;
           group = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-shot]"));
           returnFocus = btn;
+          playSparkle(btn);
           show(group.indexOf(btn));
           lightbox?.showModal();
           document.documentElement.classList.add("modal-open");
         });
       });
       lightbox?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => lightbox.close());
+      lbZoom?.addEventListener("click", toggleZoom);
+      lbImg?.addEventListener("click", toggleZoom);
       lightbox?.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => show(index - 1));
       lightbox?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => show(index + 1));
       lightbox?.addEventListener("keydown", (e) => {

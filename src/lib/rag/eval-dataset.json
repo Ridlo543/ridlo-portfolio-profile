@@ -7,6 +7,20 @@
     "inScope": true
   },
   {
+    "id": "q01b-toeic-id",
+    "query": "Berapa skor TOEIC Ridlo?",
+    "expectedIds": ["cert:toeic"],
+    "expectedFacets": ["credential"],
+    "inScope": true
+  },
+  {
+    "id": "q01c-current-job-en",
+    "query": "Where does Ridlo work now?",
+    "expectedIds": ["exp:megumi-soft", "profile:overview"],
+    "expectedFacets": ["experience"],
+    "inScope": true
+  },
+  {
     "id": "q02-univ-id",
     "query": "Ridlo kuliah di universitas mana, jurusan apa, dan berapa IPK-nya?",
     "expectedIds": ["edu:uns-informatics"],

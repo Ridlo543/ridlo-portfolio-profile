@@ -1,11 +1,10 @@
 ---
 import "../styles/global.css";
-import LatentField from "../components/LatentField.astro";
 
 const {
   title = "Ridlo Abdullah Ulinnuha - Software Engineer",
   description = "Software engineering portfolio for Ridlo Abdullah Ulinnuha.",
-  siteUrl = "https://ridlo543.github.io/ridlo-portfolio-profile/",
+  siteUrl = "https://ridlo-portfolio-profile.vercel.app/",
   socialImage = "/android-chrome-512x512.png",
   noindex = false,
 } = Astro.props;
@@ -24,12 +23,7 @@ const socialImageUrl = toAbsoluteUrl(socialImage);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalUrl} />
@@ -38,7 +32,7 @@ const socialImageUrl = toAbsoluteUrl(socialImage);
     <meta name="author" content="Ridlo Abdullah Ulinnuha" />
     <meta
       name="theme-color"
-      content="#0b0f17"
+      content="#060d22"
       media="(prefers-color-scheme: dark)"
     />
     <meta
@@ -97,11 +91,8 @@ const socialImageUrl = toAbsoluteUrl(socialImage);
     </script>
     <title>{title}</title>
   </head>
-  <body class="bg-[var(--app-bg)] text-[var(--app-text)] min-h-screen relative overflow-x-hidden selection:bg-[var(--app-pop)]/20 selection:text-[var(--app-text)]">
-    <LatentField />
-    <div class="relative z-10">
-      <slot />
-    </div>
+  <body class="bg-[var(--app-bg)] text-[var(--app-text)] min-h-screen">
+    <slot />
 
     <script>
       // 3D Card Tilt & Specular Glare System

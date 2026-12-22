@@ -1,5 +1,8 @@
 // Bilingual content data for projects, experience, and credentials
 
+export const thesisUrl =
+  "https://digilib.uns.ac.id/dokumen/detail/1010518/Peningkatan-Ketahanan-Watermarking-DCT-pada-Ruang-Laten-VAE-terhadap-Serangan-Regenerasi-Model-Difusi-ber-LoRA-melalui-Redundant-Embedding-dan-Majority-Vote";
+
 export type BilingualText = {
   id: string;
   en: string;
@@ -42,8 +45,8 @@ export const bilingualProjects: BilingualProject[] = [
   {
     id: "neo-edukasi",
     title: "Neo Edukasi Education Platform",
-    year: { id: "2024 - Sekarang", en: "2024 - Present", ja: "2024年 - 現在" },
-    visualLabel: { id: "Production", en: "In production", ja: "本番運用中" },
+    year: { id: "2024 - 2026", en: "2024 - 2026", ja: "2024年 - 2026年" },
+    visualLabel: { id: "Produksi", en: "In production", ja: "本番運用中" },
     description: {
       id: "Platform les privat dengan 20.000+ pengguna terdaftar di 20+ kota. Laravel, MySQL, dan Vue untuk jadwal tentor, absensi, laporan admin, dan pengingat WhatsApp.",
       en: "A private tutoring platform with 20,000+ registered users in 20+ cities. Laravel, MySQL and Vue for tutor schedules, attendance, admin reports and WhatsApp reminders.",
@@ -51,17 +54,17 @@ export const bilingualProjects: BilingualProject[] = [
     },
     impact: {
       id: [
-        "241+ pull request di-merge di repo utama (292+ di semua repo) untuk operasional tentor, jadwal, absensi, dan laporan admin.",
+        "253+ pull request di-merge di repo utama untuk operasional tentor, jadwal, absensi, dan laporan admin.",
         "Update keamanan di 122 file: sanitasi XSS, pembatasan route publik, dan proteksi brute-force login.",
         "Optimasi query, index, dan cache MySQL untuk dashboard laporan, plus feature test untuk validasi sesi dan notifikasi.",
       ],
       en: [
-        "241+ merged pull requests in the main repo (292+ across all repos) for tutor operations, scheduling, attendance and admin reports.",
+        "253+ merged pull requests in the main repo for tutor operations, scheduling, attendance and admin reports.",
         "A security release across 122 files: XSS sanitising, fewer exposed routes and login brute-force protection.",
         "Tuned MySQL queries, indexes and caches for the report dashboards, and wrote feature tests for session checks and notifications.",
       ],
       ja: [
-        "メインリポジトリで241件以上（全リポジトリ合計292件以上）のPRがマージされ、講師業務、スケジュール、出席管理、管理レポート機能を実装。",
+        "メインリポジトリで253件以上のPRがマージされ、講師業務、スケジュール、出席管理、管理レポート機能を実装。",
         "122ファイルにわたるセキュリティ対応：XSSサニタイズ、公開ルートの削減、ログインのブルートフォース対策を実装。",
         "レポートダッシュボードのMySQLクエリ・インデックス・キャッシュを最適化し、セッション検証と通知のFeatureテストを作成。",
       ],
@@ -164,23 +167,23 @@ export const bilingualProjects: BilingualProject[] = [
     year: { id: "2026", en: "2026", ja: "2026年" },
     visualLabel: { id: "Skripsi / ML", en: "Thesis / ML", ja: "卒業研究 / ML" },
     description: {
-      id: "Skripsi S1: watermark DCT di latent space VAE, diuji terhadap serangan fine-tuning LoRA. Dashboard Next.js menampilkan bit yang bertahan di tiap gambar.",
-      en: "My thesis: a DCT watermark in a VAE's latent space, tested against LoRA fine-tuning attacks. A Next.js dashboard shows which bits survive in each image.",
-      ja: "学士卒業研究：VAEの潜在空間におけるDCT電子透かしを実装し、LoRAファインチューニング攻撃に対する耐性を検証。Next.jsダッシュボードで各画像の残存ビットを可視化。",
+      id: "Skripsi S1: watermark DCT di ruang laten VAE, diuji terhadap regenerasi oleh model difusi ber-LoRA. Dashboard Next.js menampilkan bit yang bertahan di tiap gambar.",
+      en: "My thesis: a DCT watermark in a VAE's latent space, tested against regeneration by LoRA-adapted diffusion models. A Next.js dashboard shows which bits survive in each image.",
+      ja: "学士卒業研究：VAEの潜在空間におけるDCT電子透かしを実装し、LoRA適応拡散モデルによる再生成攻撃への耐性を検証。Next.jsダッシュボードで各画像の残存ビットを可視化。",
     },
     impact: {
       id: [
-        "Meningkatkan ketahanan watermark DCT di latent space VAE terhadap fine-tuning LoRA dengan redundant embedding dan majority vote.",
+        "Pada 500 citra WikiArt, konfigurasi lima salinan dengan majority vote membaca rata-rata 81,35% bit dengan benar, 5,38 poin persentase di atas satu salinan.",
         "Dashboard hasil Next.js dan demo API FastAPI di Modal untuk embed watermark langsung.",
         "Dataset gambar bukti dipublikasikan di Hugging Face.",
       ],
       en: [
-        "Made DCT watermarking in a VAE latent space more resistant to LoRA fine-tuning with redundant embedding and majority voting.",
+        "On 500 WikiArt images, five copies with a majority vote read 81.35% of the bits correctly on average, 5.38 percentage points above a single copy.",
         "A Next.js results dashboard and a FastAPI demo service, deployable on Modal, with live watermark embedding.",
         "The evidence image dataset is published on Hugging Face.",
       ],
       ja: [
-        "冗長埋め込みと多数決（Majority Voting）により、VAE潜在空間におけるDCT電子透かしのLoRAファインチューニング攻撃耐性を向上。",
+        "WikiArt画像500枚で、5重の冗長埋め込みと多数決により平均81.35%のビットを正しく復元（1重埋め込みより5.38ポイント高い）。",
         "Next.jsによる評価結果ダッシュボードと、Modal上でデプロイ可能なFastAPIリアルタイム透かし埋め込みデモを構築。",
         "検証用画像データセットをHugging Faceにて公開。",
       ],
@@ -202,6 +205,11 @@ export const bilingualProjects: BilingualProject[] = [
       },
     ],
     links: [
+      {
+        label: { id: "Skripsi", en: "Thesis", ja: "論文" },
+        href: thesisUrl,
+        type: "demo",
+      },
       {
         label: { id: "Dashboard", en: "Dashboard", ja: "ダッシュボード" },
         href: "https://dashboard-latent-waterwark.vercel.app/",
@@ -227,17 +235,17 @@ export const bilingualProjects: BilingualProject[] = [
     impact: {
       id: [
         "Setiap angka hasil ekstraksi dicocokkan ke posisinya di halaman, lengkap dengan confidence per field dan halaman review.",
-        "Pada 100 struk uji CORD, 55% lolos otomatis dengan 1 error dari 55 dokumen tersebut.",
+        "Diuji pada 340 struk yang belum pernah dilihat sistem: 23% lolos tanpa diperiksa orang, dan sekitar 1,3% di antaranya salah.",
         "Output JSON dan CSV, dengan demo publik berisi 7 contoh dokumen.",
       ],
       en: [
         "Every extracted number is grounded to its position on the page, with per-field confidence and a review screen.",
-        "On 100 CORD test receipts, 55% passed automatically, with 1 error among those 55.",
+        "Tested on 340 receipts it had never seen: 23% passed without review, with about 1.3% of those wrong.",
         "Outputs JSON and CSV, with a public demo of 7 sample documents.",
       ],
       ja: [
         "抽出されたすべての数値をページ上の座標と照合し、項目ごとの信頼度スコアとレビュー画面を提供。",
-        "CORDテスト領収書100件で55%が自動承認を通過（55件中エラー1件）。",
+        "未見の領収書340件で検証：23%が人手の確認なしで通過し、そのうち誤りは約1.3%。",
         "JSONおよびCSV形式での出力に対応し、7件のサンプル文書を試せる公開デモを提供。",
       ],
     },
@@ -687,16 +695,30 @@ export type BilingualExperience = {
 
 export const bilingualExperiences: BilingualExperience[] = [
   {
+    id: "megumi-soft",
+    role: { id: "Software Engineer (remote)", en: "Software Engineer (remote)", ja: "ソフトウェアエンジニア（リモート）" },
+    organization: "Megumi Soft Inc.",
+    location: "Tokyo, Japan",
+    time: { id: "Des 2026 - sekarang", en: "Dec 2026 - present", ja: "2026年12月 - 現在" },
+    badge: { id: "Saat ini", en: "Current", ja: "現職" },
+    description: {
+      id: "Mengembangkan fitur Ruby on Rails dan TypeScript pada platform ticketing: validasi unggah sebelum submit, gambar Markdown responsif, dan pratinjau modal, disertai tes Rails dan Playwright.",
+      en: "Ruby on Rails and TypeScript features on a ticketing platform: upload checks before submit, responsive Markdown images and a modal preview, covered by Rails and Playwright tests.",
+      ja: "チケット管理プラットフォームでRuby on RailsとTypeScriptの機能を開発。送信前のアップロード検証、Markdown画像のレスポンシブ対応、モーダルプレビューを、RailsとPlaywrightのテスト付きで実装。",
+    },
+    list: { id: [], en: [], ja: [] },
+  },
+  {
     id: "neo-edukasi-dev",
     role: { id: "Web Developer", en: "Web Developer", ja: "Webデベロッパー" },
     organization: "Neo Edukasi (CV. Cendekia Karya)",
     location: "Karanganyar, Indonesia",
-    time: { id: "Apr 2024 - sekarang", en: "Apr 2024 - present", ja: "2024年4月 - 現在" },
-    badge: { id: "Saat ini", en: "Current", ja: "現職" },
+    time: { id: "Apr 2024 - Des 2026", en: "Apr 2024 - Dec 2026", ja: "2024年4月 - 2026年12月" },
+    badge: { id: "Produksi", en: "Production", ja: "本番開発" },
     description: {
-      id: "Platform les privat dengan 20.000+ pengguna terdaftar. 241+ pull request di-merge untuk operasional tentor, jadwal, absensi, laporan admin, dan pengingat WhatsApp, termasuk update keamanan di 122 file.",
-      en: "A private tutoring platform with 20,000+ registered users. 241+ merged pull requests for tutor operations, scheduling, attendance, admin reports and WhatsApp reminders, including a security release across 122 files.",
-      ja: "登録ユーザー20,000人以上の個別指導プラットフォーム。講師業務、スケジュール、出席管理、管理レポート、WhatsAppリマインダー機能の開発および122ファイルにわたるセキュリティ対応を含め、241件以上のPRがマージ。",
+      id: "Platform les privat dengan 20.000+ pengguna terdaftar. 253+ pull request di-merge untuk operasional tentor, jadwal, absensi, laporan admin, dan pengingat WhatsApp, termasuk update keamanan di 122 file.",
+      en: "A private tutoring platform with 20,000+ registered users. 253+ merged pull requests for tutor operations, scheduling, attendance, admin reports and WhatsApp reminders, including a security release across 122 files.",
+      ja: "登録ユーザー20,000人以上の個別指導プラットフォーム。講師業務、スケジュール、出席管理、管理レポート、WhatsAppリマインダー機能の開発および122ファイルにわたるセキュリティ対応を含め、253件以上のPRがマージ。",
     },
     list: { id: [], en: [], ja: [] },
   },
@@ -749,7 +771,7 @@ export const bilingualExperiences: BilingualExperience[] = [
     role: { id: "Web Developer Intern", en: "Web Developer Intern", ja: "Webデベロッパー インターン" },
     organization: "Neo Edukasi (CV. Cendekia Karya)",
     location: "Karanganyar, Indonesia",
-    time: { id: "Jan 2024 - Mar 2024", en: "Jan 2024 - Mar 2024", ja: "2024年1月 - 2024年3月" },
+    time: { id: "Jan - Feb 2024", en: "Jan - Feb 2024", ja: "2024年1月 - 2月" },
     badge: { id: "Magang", en: "Internship", ja: "インターン" },
     description: {
       id: "Membuat dan merilis landing page perusahaan dengan Astro, React, dan Tailwind CSS.",

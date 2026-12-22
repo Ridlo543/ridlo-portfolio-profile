@@ -1,117 +1,66 @@
 ---
-import { Check, ChevronDown, Languages } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import { languages } from "../../../i18n/ui";
 ---
 
 <div class="relative inline-flex" data-lang-menu>
   <button
     type="button"
-    class="flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-xs font-bold text-[var(--app-text)] transition-colors hover:border-[var(--app-text)] cursor-pointer"
+    class="icon-button gap-1 px-3 text-sm font-semibold"
     data-lang-toggle
-    aria-haspopup="menu"
     aria-expanded="false"
     aria-label="Pilih bahasa / Select language / 言語を選択"
   >
-    <Languages aria-hidden="true" className="h-3.5 w-3.5 text-[var(--app-accent)]" />
-    <span data-lang-current class="font-mono text-[0.72rem]">ID</span>
-    <ChevronDown aria-hidden="true" className="h-3 w-3 text-[var(--app-text-soft)] opacity-70" />
+    <span data-lang-current>ID</span>
+    <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
   </button>
 
   <div
-    class="absolute right-0 top-[calc(100%+0.35rem)] z-30 hidden w-36 rounded-[14px] border-[1.5px] border-[var(--app-border-strong)] bg-[var(--app-surface)] p-1 shadow-[4px_5px_0_var(--app-shade)]"
+    class="absolute right-0 top-[calc(100%+0.35rem)] z-30 hidden w-40 rounded-[14px] border border-[var(--app-border-strong)] bg-[var(--app-surface)] p-1"
     data-lang-panel
-    role="menu"
   >
-    <button
-      type="button"
-      data-lang-option="id"
-      class="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[var(--app-text-muted)] transition hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-accent)] cursor-pointer"
-      role="menuitem"
-    >
-      <span class="flex items-center gap-2">
-        <span class="text-sm">🇮🇩</span>
-        <span>Indonesia</span>
-      </span>
-      <Check className="h-3.5 w-3.5 text-[var(--app-accent)]" data-lang-check="id" />
-    </button>
-    <button
-      type="button"
-      data-lang-option="en"
-      class="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[var(--app-text-muted)] transition hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-accent)] cursor-pointer"
-      role="menuitem"
-    >
-      <span class="flex items-center gap-2">
-        <span class="text-sm">🇬🇧</span>
-        <span>English</span>
-      </span>
-      <Check className="h-3.5 w-3.5 text-[var(--app-accent)] hidden" data-lang-check="en" />
-    </button>
-    <button
-      type="button"
-      data-lang-option="ja"
-      class="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[var(--app-text-muted)] transition hover:bg-[var(--app-surface-raised)] hover:text-[var(--app-accent)] cursor-pointer"
-      role="menuitem"
-    >
-      <span class="flex items-center gap-2">
-        <span class="text-sm">🇯🇵</span>
-        <span>日本語</span>
-      </span>
-      <Check className="h-3.5 w-3.5 text-[var(--app-accent)] hidden" data-lang-check="ja" />
-    </button>
+    {Object.entries(languages).map(([code, name]) => (
+      <button
+        type="button"
+        data-lang-option={code}
+        lang={code}
+        class="flex min-h-11 w-full items-center justify-between gap-2 rounded-[10px] px-3 text-sm font-medium text-[var(--app-text)] hover:bg-[var(--app-surface-raised)]"
+      >
+        <span>{name}</span>
+        <Check aria-hidden="true" className={`h-4 w-4 text-[var(--app-accent)] ${code === "id" ? "" : "hidden"}`} data-lang-check={code} />
+      </button>
+    ))}
   </div>
 </div>
 
 <script>
   import { initI18n } from "../../../i18n/store";
-  import { attachSquash, playSparkle } from "../../../lib/sakugaFx";
 
   initI18n();
-  // Dropdown open/close behavior
   document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
     const toggle = menu.querySelector("[data-lang-toggle]");
     const panel = menu.querySelector("[data-lang-panel]");
+    if (!(toggle instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
 
-    if (
-      !(toggle instanceof HTMLButtonElement) ||
-      !(panel instanceof HTMLElement)
-    ) {
-      return;
-    }
+    const setOpen = (isOpen: boolean) => {
+      panel.classList.toggle("hidden", !isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    };
 
-    const panelEl = panel;
-    const toggleEl = toggle;
-
-    function setOpen(isOpen: boolean) {
-      panelEl.classList.toggle("hidden", !isOpen);
-      toggleEl.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    toggleEl.addEventListener("click", () => {
-      setOpen(panelEl.classList.contains("hidden"));
-    });
-
-    const sq = attachSquash(toggleEl, { low: 0.88, popScale: 1.08 });
-
-    // Close on option click
+    toggle.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
     menu.querySelectorAll("[data-lang-option]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setOpen(false);
-        sq.triggerPop();
-        playSparkle(toggleEl);
+        toggle.focus();
       });
     });
-
-    // Close on outside click
     document.addEventListener("click", (e) => {
-      if (!(e.target instanceof Node) || !menu.contains(e.target)) {
-        setOpen(false);
-      }
+      if (!(e.target instanceof Node) || !menu.contains(e.target)) setOpen(false);
     });
-
-    // Close on Escape
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !panelEl.classList.contains("hidden")) {
+      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
         setOpen(false);
-        toggleEl.focus();
+        toggle.focus();
       }
     });
   });

@@ -45,21 +45,21 @@ function getPalette(): Palette {
   const isDark = document.documentElement.dataset.theme === "dark";
   if (isDark) {
     return {
-      fill: "#211d4a",
-      shade: "#5a4fd8",
-      line: "#9d9bff",
-      accent: "#ff5fa8",
-      ink: "#f4f3fc",
-      sfx: ["#f4f3fc", "#1d1a4a"],
+      fill: "#121f47",
+      shade: "#1f4dff",
+      line: "#8fa8ff",
+      accent: "#8fa8ff",
+      ink: "#ffffff",
+      sfx: ["#ffffff", "#0c1530"],
     };
   }
   return {
     fill: "#ffffff",
-    shade: "#b8b3ff",
-    line: "#5a4fd8",
-    accent: "#ff5fa8",
-    ink: "#1d1a4a",
-    sfx: ["#ffffff", "#1d1a4a"],
+    shade: "#b9c8ff",
+    line: "#1f4dff",
+    accent: "#8fa8ff",
+    ink: "#0c1530",
+    sfx: ["#ffffff", "#0c1530"],
   };
 }
 
@@ -607,12 +607,9 @@ export function playSecondaryImpact(el: HTMLElement) {
   kira(bl.x, bl.y, { r: 7, life: 0.45 });
 }
 
-export function playTabImpact(el: HTMLElement, dir: number) {
+export function playTabImpact(el: HTMLElement) {
   const top = at(el, 0.5, 0.15);
-  const side = at(el, dir > 0 ? 0.1 : 0.9, 0.55);
   ticks(top.x, top.y, { n: 3, r: 8, len: 7, dir: -Math.PI / 2, life: 0.32, fan: 0.45 });
-  puff(side.x, side.y, { n: 3, size: 6.5, vx: -dir * 18, vy: -8, life: 0.45 });
-  lines(side.x, side.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 26, spread: 10, life: 0.24 });
 }
 
 export function playSparkle(el: HTMLElement) {
@@ -641,55 +638,4 @@ export function playNinjaThrow(el: HTMLElement) {
   const c = at(el, 0.85, 0.45);
   shuriken(c.x, c.y, { vx: 175, vy: -22, size: 8.5, life: 0.72 });
   ticks(c.x + 4, c.y, { n: 2, r: 6, len: 6, dir: 0, life: 0.26, fan: 0.5 });
-}
-
-export function animateTabIndicator(
-  indicator: HTMLElement,
-  targetBtn: HTMLElement,
-  nav: HTMLElement,
-  immediate = false,
-) {
-  const navRect = nav.getBoundingClientRect();
-  const btnRect = targetBtn.getBoundingClientRect();
-  const targetLeft = btnRect.left - navRect.left + nav.scrollLeft;
-  const targetWidth = btnRect.width;
-
-  if (immediate || calm) {
-    indicator.style.transform = `translateX(${targetLeft.toFixed(1)}px)`;
-    indicator.style.width = `${targetWidth.toFixed(1)}px`;
-    return;
-  }
-
-  const currentLeft = parseFloat(indicator.dataset.x || String(targetLeft));
-  const currentWidth = parseFloat(indicator.dataset.w || String(targetWidth));
-  const xSpring = new Spring(currentLeft, 380, 22);
-  const wSpring = new Spring(currentWidth, 380, 24);
-  xSpring.to = targetLeft;
-  wSpring.to = targetWidth;
-
-  const step = (dt: number) => {
-    const x = xSpring.step(dt);
-    const w = wSpring.step(dt);
-    const stretch = clamp(Math.abs(xSpring.v) * 0.018, 0, 18);
-    indicator.dataset.x = String(x);
-    indicator.dataset.w = String(w);
-    indicator.style.transform = `translateX(${x.toFixed(1)}px)`;
-    indicator.style.width = `${(w + stretch).toFixed(1)}px`;
-
-    if (
-      Math.abs(x - targetLeft) < 0.3 &&
-      Math.abs(xSpring.v) < 0.5 &&
-      Math.abs(w - targetWidth) < 0.3 &&
-      Math.abs(wSpring.v) < 0.5
-    ) {
-      indicator.dataset.x = String(targetLeft);
-      indicator.dataset.w = String(targetWidth);
-      indicator.style.transform = `translateX(${targetLeft.toFixed(1)}px)`;
-      indicator.style.width = `${targetWidth.toFixed(1)}px`;
-      frames.delete(step);
-    }
-  };
-
-  frames.add(step);
-  startLoop();
 }
