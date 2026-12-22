@@ -21,6 +21,13 @@
     "inScope": true
   },
   {
+    "id": "q01d-freelance-review-id",
+    "query": "Ada testimoni dari klien freelance Upwork?",
+    "expectedIds": ["exp:upwork-substack"],
+    "expectedFacets": ["experience"],
+    "inScope": true
+  },
+  {
     "id": "q02-univ-id",
     "query": "Ridlo kuliah di universitas mana, jurusan apa, dan berapa IPK-nya?",
     "expectedIds": ["edu:uns-informatics"],

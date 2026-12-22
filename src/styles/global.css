@@ -89,6 +89,10 @@ html {
   background: var(--app-bg);
 }
 
+html[data-lang-pending] body {
+  visibility: hidden;
+}
+
 html.modal-open body {
   overflow: hidden;
 }
@@ -1026,6 +1030,45 @@ textarea:disabled {
     line-height: 1.5;
   }
 
+  /* the quote runs on from the sentence that introduces it */
+  .client-quote,
+  .experience-item :has(+ .client-quote) {
+    display: inline;
+    font-size: 0.9375rem;
+  }
+  .experience-item :has(> .client-quote) {
+    line-height: 1.5;
+  }
+  .experience-head:has(~ .client-quote) {
+    margin-bottom: 0.25rem;
+  }
+  .client-quote::before {
+    content: " \201C";
+  }
+  .client-quote::after {
+    content: "\201D";
+  }
+  .email-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+    margin-top: -0.375rem;
+    color: var(--app-text-muted);
+    font-size: 0.9375rem;
+  }
+  .email-line .action-link {
+    margin-block: -0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .experience-head > * {
+      display: inline;
+    }
+    .experience-head > * + * {
+      margin-left: 0.5rem;
+    }
+  }
+
   /* Laptops with little height left under the browser bars: tighten so each tab still fits on one screen. */
   @media (min-width: 1024px) and (max-height: 839px) {
     .home-aside {
@@ -1058,18 +1101,35 @@ textarea:disabled {
       display: none;
     }
     .experience-item {
-      padding-block: 0.4375rem;
+      padding-block: 0.3125rem;
     }
     .experience-item [data-exp-field="description"] {
       margin-top: 0;
       font-size: 0.875rem;
       line-height: 1.4;
     }
-    .experience-head > * {
-      display: inline;
+    .client-quote,
+    .experience-item :has(+ .client-quote) {
+      font-size: 0.875rem;
     }
-    .experience-head > * + * {
-      margin-left: 0.5rem;
+    .experience-item :has(> .client-quote) {
+      line-height: 1.4;
+    }
+    .experience-head:has(~ .client-quote) {
+      margin-bottom: 0;
+    }
+    .experience-item {
+      column-gap: 1rem;
+      grid-template-columns: 8.5rem minmax(0, 1fr) !important;
+    }
+    .experience-head {
+      line-height: 1.35;
+    }
+    .experience-head > p {
+      font-size: 0.8125rem !important;
+    }
+    .experience-head > h3 {
+      line-height: 1.35 !important;
     }
     #tab-panel-credentials > * + * {
       margin-top: 0.625rem;

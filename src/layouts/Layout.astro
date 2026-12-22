@@ -5,7 +5,7 @@ const {
   title = "Ridlo Abdullah Ulinnuha - Software Engineer",
   description = "Software engineering portfolio for Ridlo Abdullah Ulinnuha.",
   siteUrl = "https://ridlo-portfolio-profile.vercel.app/",
-  socialImage = "/android-chrome-512x512.png",
+  socialImage = "/og.jpg",
   noindex = false,
 } = Astro.props;
 
@@ -46,11 +46,10 @@ const socialImageUrl = toAbsoluteUrl(socialImage);
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Ridlo Abdullah Ulinnuha Portfolio" />
     <meta property="og:image" content={socialImageUrl} />
-    <meta
-      property="og:image:alt"
-      content="Ridlo Abdullah Ulinnuha portfolio icon"
-    />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ridlo Abdullah Ulinnuha, Software Engineer: web, machine learning and automation" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
@@ -74,19 +73,22 @@ const socialImageUrl = toAbsoluteUrl(socialImage);
         root.classList.remove("dark", "light");
         root.classList.add(theme);
 
-        // Language init (default: id)
-        const langKey = "portfolio-lang";
-        const defaultLang = "id";
-        let lang = defaultLang;
+        // Language: ?lang= in the link, then the visitor's last choice, then the browser.
+        const known = (value) => (["id", "en", "ja"].includes(value) ? value : null);
+        let lang = known(new URLSearchParams(location.search).get("lang"));
         try {
-          const storedLang = localStorage.getItem(langKey);
-          if (storedLang === "id" || storedLang === "en" || storedLang === "ja") {
-            lang = storedLang;
-          }
+          lang ??= known(localStorage.getItem("portfolio-language"));
         } catch {}
+        const browser = navigator.language.slice(0, 2).toLowerCase();
+        lang ??= known(browser) ?? "en";
 
         root.dataset.lang = lang;
         root.lang = lang;
+        // The HTML is Indonesian. Hold the first paint until the text is swapped, but never longer than a second.
+        if (lang !== "id") {
+          root.dataset.langPending = "";
+          setTimeout(() => delete root.dataset.langPending, 1000);
+        }
       })();
     </script>
     <title>{title}</title>

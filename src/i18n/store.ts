@@ -3,17 +3,6 @@ import { bilingualProjects, bilingualExperiences, bilingualEducation } from "./c
 
 // Client-side i18n manager
 export function initI18n() {
-  const LANG_KEY = "portfolio-lang";
-
-  function getStoredLang(): Language {
-    try {
-      const stored = localStorage.getItem(LANG_KEY);
-      return stored === "en" || stored === "id" || stored === "ja" ? stored : defaultLang;
-    } catch {
-      return defaultLang;
-    }
-  }
-
   function setLanguage(lang: Language) {
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
@@ -127,20 +116,26 @@ export function initI18n() {
       if (desc) desc.textContent = bilingualEducation.description[lang];
     });
 
-    try {
-      localStorage.setItem(LANG_KEY, lang);
-    } catch {}
+    delete document.documentElement.dataset.langPending;
   }
 
-  // Initial apply
-  const currentLang = getStoredLang();
-  setLanguage(currentLang);
+  // The script in Layout.astro has already picked the language: link, then last choice, then browser.
+  setLanguage((document.documentElement.dataset.lang as Language) ?? defaultLang);
 
   // Wire language switcher buttons
   document.querySelectorAll<HTMLButtonElement>("[data-lang-option]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetLang = btn.dataset.langOption as Language;
-      if (targetLang) setLanguage(targetLang);
+      if (!targetLang) return;
+      setLanguage(targetLang);
+      try {
+        localStorage.setItem("portfolio-language", targetLang);
+      } catch {}
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", targetLang);
+        history.replaceState(history.state, "", url);
+      }
     });
   });
 }

@@ -48,9 +48,9 @@ export const bilingualProjects: BilingualProject[] = [
     year: { id: "2024 - 2026", en: "2024 - 2026", ja: "2024年 - 2026年" },
     visualLabel: { id: "Produksi", en: "In production", ja: "本番運用中" },
     description: {
-      id: "Platform les privat dengan 20.000+ pengguna terdaftar di 20+ kota. Laravel, MySQL, dan Vue untuk jadwal tentor, absensi, laporan admin, dan pengingat WhatsApp.",
-      en: "A private tutoring platform with 20,000+ registered users in 20+ cities. Laravel, MySQL and Vue for tutor schedules, attendance, admin reports and WhatsApp reminders.",
-      ja: "20都市以上・登録ユーザー20,000人以上の個別指導プラットフォーム。Laravel、MySQL、Vueを用い、講師スケジュール管理、出席管理、管理レポート、WhatsAppリマインダー機能を開発。",
+      id: "Saya mengerjakan jadwal tentor, absensi, tagihan, laporan admin, dan pengingat WhatsApp di platform les privat ini. Laravel, MySQL, dan Vue, dengan 20.000+ pengguna terdaftar di 20+ kota.",
+      en: "I worked on tutor schedules, attendance, billing, admin reports and WhatsApp reminders for this private tutoring platform. Laravel, MySQL and Vue, with 20,000+ registered users in 20+ cities.",
+      ja: "講師スケジュール、出席管理、請求、管理レポート、WhatsAppリマインダーの開発を担当。Laravel、MySQL、Vueで構築した、20都市以上・登録ユーザー20,000人以上の個別指導プラットフォーム。",
     },
     impact: {
       id: [
@@ -115,8 +115,8 @@ export const bilingualProjects: BilingualProject[] = [
     year: { id: "2026", en: "2026", ja: "2026年" },
     visualLabel: { id: "Live / AI", en: "Live product / AI", ja: "公開プロダクト / AI" },
     description: {
-      id: "Platform belajar bahasa Jepang (JLPT N5 sampai N1) dan TOEIC yang saya buat dan rilis sendiri. Tutor AI menjawab secara streaming dengan RAG dari materi kursus.",
-      en: "A Japanese (JLPT N5 to N1) and TOEIC learning platform I built and launched myself. The AI tutor streams answers grounded in the course material with RAG.",
+      id: "Saya buat dan rilis sendiri: platform belajar bahasa Jepang (JLPT N5 sampai N1) dan TOEIC. Tutor AI menjawab secara streaming dengan RAG dari materi kursus.",
+      en: "I built and launched this Japanese (JLPT N5 to N1) and TOEIC learning platform myself. The AI tutor streams answers grounded in the course material with RAG.",
       ja: "個人で開発・公開した日本語（JLPT N5〜N1）・TOEIC学習プラットフォーム。教材データに基づくRAGでAIチューターがストリーミング回答。",
     },
     impact: {
@@ -167,7 +167,7 @@ export const bilingualProjects: BilingualProject[] = [
     year: { id: "2026", en: "2026", ja: "2026年" },
     visualLabel: { id: "Skripsi / ML", en: "Thesis / ML", ja: "卒業研究 / ML" },
     description: {
-      id: "Skripsi S1: watermark DCT di ruang laten VAE, diuji terhadap regenerasi oleh model difusi ber-LoRA. Dashboard Next.js menampilkan bit yang bertahan di tiap gambar.",
+      id: "Skripsi saya: watermark DCT di ruang laten VAE, saya uji terhadap regenerasi oleh model difusi ber-LoRA. Dashboard Next.js menampilkan bit yang bertahan di tiap gambar.",
       en: "My thesis: a DCT watermark in a VAE's latent space, tested against regeneration by LoRA-adapted diffusion models. A Next.js dashboard shows which bits survive in each image.",
       ja: "学士卒業研究：VAEの潜在空間におけるDCT電子透かしを実装し、LoRA適応拡散モデルによる再生成攻撃への耐性を検証。Next.jsダッシュボードで各画像の残存ビットを可視化。",
     },
@@ -228,9 +228,9 @@ export const bilingualProjects: BilingualProject[] = [
     year: { id: "2026", en: "2026", ja: "2026年" },
     visualLabel: { id: "Otomasi dokumen", en: "Document automation", ja: "文書処理自動化" },
     description: {
-      id: "docTR membaca teks dokumen, lalu dua model Gemini mengekstrak datanya secara terpisah. Dokumen lolos otomatis hanya jika semua angka ditemukan di halaman dan totalnya cocok.",
-      en: "docTR reads the text, then two Gemini models read the document separately. A document passes on its own only when every number is found on the page and the totals add up.",
-      ja: "docTRでテキストを読み取り、2つのGeminiモデルが独立して解析。抽出した全数値がページ上で確認でき、合計金額が一致した場合のみ自動承認。",
+      id: "Saya membuat pembaca invoice dan struk: docTR membaca teks, lalu dua model Gemini mengekstrak datanya terpisah. Dokumen lolos otomatis hanya jika semua angka ada di halaman dan totalnya cocok.",
+      en: "I built an invoice and receipt reader: docTR reads the text, then two Gemini models read the document separately. A document passes on its own only when every number is on the page and the totals add up.",
+      ja: "請求書・領収書の読み取りシステムを開発。docTRでテキストを読み取り、2つのGeminiモデルが独立して解析。抽出した全数値がページ上で確認でき、合計金額が一致した場合のみ自動承認。",
     },
     impact: {
       id: [
@@ -686,6 +686,9 @@ export type BilingualExperience = {
   time: BilingualText;
   badge: BilingualText;
   description: BilingualText;
+  // the client's own words, shown untranslated
+  quote?: string;
+  link?: string;
   list: {
     id: string[];
     en: string[];
@@ -696,16 +699,32 @@ export type BilingualExperience = {
 export const bilingualExperiences: BilingualExperience[] = [
   {
     id: "megumi-soft",
-    role: { id: "Software Engineer (remote)", en: "Software Engineer (remote)", ja: "ソフトウェアエンジニア（リモート）" },
+    role: { id: "Software Engineer (kontrak, remote)", en: "Software Engineer (contract, remote)", ja: "ソフトウェアエンジニア（業務委託・リモート）" },
     organization: "Megumi Soft Inc.",
     location: "Tokyo, Japan",
     time: { id: "Des 2026 - sekarang", en: "Dec 2026 - present", ja: "2026年12月 - 現在" },
     badge: { id: "Saat ini", en: "Current", ja: "現職" },
     description: {
-      id: "Mengembangkan fitur Ruby on Rails dan TypeScript pada platform ticketing: validasi unggah sebelum submit, gambar Markdown responsif, dan pratinjau modal, disertai tes Rails dan Playwright.",
-      en: "Ruby on Rails and TypeScript features on a ticketing platform: upload checks before submit, responsive Markdown images and a modal preview, covered by Rails and Playwright tests.",
-      ja: "チケット管理プラットフォームでRuby on RailsとTypeScriptの機能を開発。送信前のアップロード検証、Markdown画像のレスポンシブ対応、モーダルプレビューを、RailsとPlaywrightのテスト付きで実装。",
+      id: "Mengembangkan fitur aplikasi web dengan Ruby on Rails dan TypeScript, disertai tes otomatis Rails dan Playwright.",
+      en: "Web application features in Ruby on Rails and TypeScript, covered by automated Rails and Playwright tests.",
+      ja: "Ruby on RailsとTypeScriptでWebアプリケーションの機能を開発し、RailsとPlaywrightの自動テストを作成。",
     },
+    list: { id: [], en: [], ja: [] },
+  },
+  {
+    id: "upwork-substack",
+    role: { id: "Migrasi konten (freelance)", en: "Content migration (freelance)", ja: "コンテンツ移行（フリーランス）" },
+    organization: "Upwork",
+    location: "Remote",
+    time: { id: "Nov - Des 2026", en: "Nov - Dec 2026", ja: "2026年11月 - 12月" },
+    badge: { id: "Freelance", en: "Freelance", ja: "フリーランス" },
+    description: {
+      id: "Memindahkan 510+ artikel blog milik klien ke Substack: ekstraksi isi, perapian format, dan impor. Rating 5.0 dari klien:",
+      en: "Moved 510+ articles from a client's blog archive to Substack: content extraction, formatting and import. The client rated it 5.0:",
+      ja: "クライアントのブログ記事510件以上をSubstackへ移行。本文の抽出、書式の調整、インポートを担当。クライアント評価5.0：",
+    },
+    quote: "I so appreciated how proactive Ridlo was. Cannot recommend highly enough!",
+    link: "https://www.upwork.com/freelancers/~015604b1e8365538d6",
     list: { id: [], en: [], ja: [] },
   },
   {

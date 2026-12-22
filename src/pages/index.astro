@@ -32,8 +32,22 @@ const featuredCerts = featuredTitles.flatMap((title) => certificates.filter((c) 
 
 // Logos live in public/icons/tech. "ink" logos are near-black and get inverted on the dark theme.
 type Tool = { name: string; logo?: string; ink?: boolean; href?: string; own?: boolean };
-type GroupKey = "skills.ai" | "skills.web" | "skills.ml" | "skills.ops" | "skills.mobile";
+type GroupKey = "skills.work" | "skills.ai" | "skills.web" | "skills.ml" | "skills.ops" | "skills.mobile";
 const stack: { key: GroupKey; wide?: boolean; tools: Tool[] }[] = [
+  // Neo Edukasi and Megumi Soft. The groups below are my own products, the thesis and coursework.
+  {
+    key: "skills.work",
+    tools: [
+      { name: "Laravel", logo: "laravel" },
+      { name: "PHP", logo: "php" },
+      { name: "MySQL", logo: "mysql", ink: true },
+      { name: "Vue", logo: "vue" },
+      { name: "Ruby on Rails" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "Playwright", logo: "playwright" },
+      { name: "WhatsApp API", logo: "whatsapp" },
+    ],
+  },
   {
     key: "skills.ai",
     wide: true,
@@ -49,15 +63,9 @@ const stack: { key: GroupKey; wide?: boolean; tools: Tool[] }[] = [
   {
     key: "skills.web",
     tools: [
-      { name: "Laravel", logo: "laravel" },
-      { name: "PHP", logo: "php" },
-      { name: "MySQL", logo: "mysql", ink: true },
       { name: "PostgreSQL", logo: "postgres" },
-      { name: "Vue", logo: "vue" },
-      { name: "Ruby on Rails" },
       { name: "Next.js", logo: "nextjs", ink: true },
       { name: "React", logo: "react" },
-      { name: "TypeScript", logo: "typescript" },
       { name: "JavaScript", logo: "javascript" },
       { name: "Astro", logo: "astro", ink: true },
       { name: "Tailwind CSS", logo: "tailwindcss" },
@@ -108,12 +116,11 @@ const stack: { key: GroupKey; wide?: boolean; tools: Tool[] }[] = [
       { name: "Android", logo: "android" },
       { name: "Flutter", logo: "flutter" },
       { name: "Java", logo: "java" },
-      { name: "Playwright", logo: "playwright" },
-      { name: "WhatsApp API", logo: "whatsapp" },
     ],
   },
 ];
 
+const email = "ridloabdullahulinnuha543@gmail.com";
 const toeicSheet = "/certificates/preview/toeic-listening-reading-755";
 const facts = [
   { value: t["fact.years.value"], valueKey: "fact.years.value" as const, key: "fact.years" as const },
@@ -164,16 +171,21 @@ const tabs = [
       <div>
         <div class="flex flex-wrap gap-2">
           <a href="/cv/ridlo-software-engineer-id.pdf" download data-sakuga-btn="primary" class="btn btn--primary flex-1 whitespace-nowrap" data-cv="main" data-i18n="cv.download">{t["cv.download"]}</a>
-          <a href="mailto:ridloabdullahulinnuha543@gmail.com" data-sakuga-btn="secondary" class="btn flex-1" data-i18n="intro.email">{t["intro.email"]}</a>
+          <a href={`mailto:${email}`} data-sakuga-btn="secondary" class="btn flex-1" data-i18n="intro.email">{t["intro.email"]}</a>
         </div>
         <div class="mt-1 flex flex-wrap items-center gap-x-5">
           <a href="/cv/ridlo-software-engineer-en.pdf" download class="action-link action-link--quiet" data-cv="other" data-i18n="cv.other">{t["cv.other"]}</a>
           <a href="https://github.com/Ridlo543" target="_blank" rel="noopener noreferrer" class="action-link action-link--quiet gap-1.5"><FaGithub className="h-4 w-4" aria-hidden="true" />GitHub</a>
           <a href="https://www.linkedin.com/in/ridlo-abdullah-ulinnuha/" target="_blank" rel="noopener noreferrer" class="action-link action-link--quiet gap-1.5"><FaLinkedinIn className="h-4 w-4" aria-hidden="true" />LinkedIn</a>
         </div>
+        <p class="email-line">
+          <span data-email>{email}</span>
+          <button type="button" class="action-link" data-copy-email data-i18n="email.copy">{t["email.copy"]}</button>
+          <span id="copy-status" class="sr-only" role="status"></span>
+        </p>
       </div>
 
-      <ThesisFigure />
+      <div class="hidden lg:block"><ThesisFigure /></div>
     </aside>
 
     <section class="flex min-w-0 flex-col pb-20 lg:h-screen lg:pb-0">
@@ -212,9 +224,10 @@ const tabs = [
                 <div>
                   <div class="experience-head">
                     <h3 class="text-base font-semibold leading-6" data-exp-field="role">{exp.role[lang]}</h3>
-                    <p class="text-sm">{exp.organization}, {exp.location}</p>
+                    <p class="text-sm">{exp.link ? <a href={exp.link} target="_blank" rel="noopener noreferrer" class="-my-3 inline-block py-3 font-semibold text-[var(--app-accent)] underline-offset-4 hover:underline">{exp.organization}</a> : exp.organization}, {exp.location}</p>
                   </div>
                   <p class="max-w-[80ch] text-[var(--app-text-muted)]" data-exp-field="description">{exp.description[lang]}</p>
+                  {exp.quote && <blockquote lang="en" class="client-quote">{exp.quote}</blockquote>}
                 </div>
               </li>
             ))}
@@ -234,6 +247,7 @@ const tabs = [
                   <p class="mt-1.5 text-[0.9375rem] leading-normal text-[var(--app-text-muted)]" data-i18n="thesis.result">{t["thesis.result"]}</p>
                   <a href={thesisUrl} target="_blank" rel="noopener noreferrer" class="action-link" data-i18n="thesis.link">{t["thesis.link"]}</a>
                 </div>
+                <div class="night rounded-[18px] p-4 lg:hidden"><ThesisFigure link={false} /></div>
               </div>
               <div class="toeic self-start rounded-[18px] border border-[var(--app-border)] bg-[var(--app-surface)]" data-shot-group>
                 <button type="button" data-shot data-full={`${toeicSheet}.webp`} data-w="1400" data-h="1981" data-title="TOEIC Listening & Reading 755" data-download="/certificates/toeic-755-masked.jpg" class="shot" data-i18n-aria="projects.enlarge" aria-label={t["projects.enlarge"]}>
@@ -342,6 +356,7 @@ const tabs = [
       playSparkle,
       playTabImpact,
     } from "../lib/sakugaFx";
+    import { ui, type Language } from "../i18n/ui";
 
     function initWorkspace() {
       const tabNav = document.querySelector<HTMLElement>("[data-tab-nav]");
@@ -360,19 +375,52 @@ const tabs = [
         const resized = new ResizeObserver(syncIndicator);
         [tabNav, ...tabBtns].forEach((el) => resized.observe(el));
       }
+      const showTab = (i: number) => {
+        active = i;
+        tabBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+        panels.forEach((panel, j) => panel?.classList.toggle("hidden", i !== j));
+        scroller?.scrollTo(0, 0);
+        syncIndicator();
+      };
       tabBtns.forEach((btn, i) => {
         btn.addEventListener("click", () => {
           const changed = i !== active;
-          active = i;
-          tabBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-          panels.forEach((panel, j) => panel?.classList.toggle("hidden", i !== j));
-          scroller?.scrollTo(0, 0);
-          syncIndicator();
+          showTab(i);
+          history.replaceState(history.state, "", `#${btn.dataset.tabBtn}`);
           if (changed) {
             playTabImpact(btn);
             window.dispatchEvent(new CustomEvent("sakuga:tab-change"));
           }
         });
+      });
+      // A link such as /#experience opens that tab. On phones the tabs sit below the introduction, so go to them.
+      const openFromHash = () => {
+        const i = tabBtns.findIndex((btn) => `#${btn.dataset.tabBtn}` === location.hash);
+        if (i < 0) return;
+        showTab(i);
+        tabNav?.scrollIntoView({ block: "start" });
+      };
+      openFromHash();
+      window.addEventListener("hashchange", openFromHash);
+
+      const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+      const address = document.querySelector<HTMLElement>("[data-email]");
+      const copyStatus = document.getElementById("copy-status");
+      copyBtn?.addEventListener("click", async () => {
+        if (!address) return;
+        try {
+          await navigator.clipboard.writeText(address.textContent ?? "");
+          const dict = ui[document.documentElement.dataset.lang as Language];
+          copyBtn.textContent = dict["email.copied"];
+          if (copyStatus) copyStatus.textContent = dict["email.copied"];
+          setTimeout(() => {
+            copyBtn.textContent = ui[document.documentElement.dataset.lang as Language]["email.copy"];
+            if (copyStatus) copyStatus.textContent = "";
+          }, 2000);
+        } catch {
+          // clipboard blocked: select the address so Ctrl+C works
+          getSelection()?.selectAllChildren(address);
+        }
       });
 
       document.querySelectorAll<HTMLElement>("[data-sakuga-btn]").forEach((el) => {

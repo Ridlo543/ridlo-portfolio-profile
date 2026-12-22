@@ -37,7 +37,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "プロフィール",
     ],
     content:
-      "Ridlo Abdullah Ulinnuha (GitHub: Ridlo543) is a Software Engineer specializing in full-stack web applications, applied machine learning, RAG systems, and workflow automation. He is currently a Software Engineer at Megumi Soft Inc. (Tokyo, remote, since December 2026). Before that he spent 3 years at Neo Edukasi (January 2024 to December 2026), with 253+ merged pull requests in its main repository (307+ merged PRs across all repositories), on a platform with 20,000+ registered users across 20+ Indonesian cities. He graduated in October 2026 with a Bachelor of Computer Science (S1 Informatika) from Universitas Sebelas Maret (UNS) with a 3.81/4.00 GPA, taught 110+ university students as a Teaching Assistant, and built live AI products including AinyStudy and DocExtract.",
+      "Ridlo Abdullah Ulinnuha (GitHub: Ridlo543) is a Software Engineer specializing in full-stack web applications, applied machine learning, RAG systems, and workflow automation. He is currently a contract Software Engineer at Megumi Soft Inc. (Tokyo, remote, since December 2026). Before that he spent 3 years at Neo Edukasi (January 2024 to December 2026), with 253+ merged pull requests in its main repository (307+ merged PRs across all repositories), on a platform with 20,000+ registered users across 20+ Indonesian cities. He graduated in October 2026 with a Bachelor of Computer Science (S1 Informatika) from Universitas Sebelas Maret (UNS) with a 3.81/4.00 GPA, taught 110+ university students as a Teaching Assistant, and built live AI products including AinyStudy and DocExtract.",
     snippet: {
       id: "Ringkasan profil, 253+ PR produksi, 20.000+ pengguna, IPK 3.81 UNS",
       en: "Profile summary: 253+ production PRs, 20,000+ users, 3.81 GPA at UNS",
@@ -71,7 +71,7 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "何ができる",
     ],
     content:
-      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 6 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 19 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
+      "I am Ridlo Abdullah Ulinnuha's Portfolio Assistant, built with an in-process Hybrid RAG engine (BM25+ + subword/concept cosine + RRF) over Ridlo's verified portfolio records. I help recruiters, engineering managers, and clients evaluate Ridlo's fit across 13 projects (Neo Edukasi, AinyStudy, DocExtract, Latent Watermark, and more), 7 work/teaching roles, his S1 Informatics degree at UNS (GPA 3.81/4.00), 19 verified certificates, tech stack, and availability for full-time, contract, remote, or visa-sponsored relocation roles.",
     snippet: {
       id: "Peran asisten portofolio Ridlo & cakupan data terverifikasi",
       en: "Portfolio assistant role and verified knowledge scope",
@@ -278,9 +278,9 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     facet: "experience",
     title: "Software Engineer at Megumi Soft Inc. (Tokyo, remote)",
     priority: 1.1,
-    keywords: ["megumi", "megumi soft", "tokyo", "jepang", "japan", "ruby on rails", "rails", "ruby", "ticketing", "pekerjaan saat ini", "sekarang", "current job", "des 2026", "dec 2026", "現職", "東京"],
+    keywords: ["megumi", "megumi soft", "tokyo", "jepang", "japan", "ruby on rails", "rails", "ruby", "pekerjaan saat ini", "sekarang", "current job", "des 2026", "dec 2026", "現職", "東京"],
     content:
-      "Software Engineer (remote contractor) at Megumi Soft Inc., Tokyo, Japan (December 2026 – present). Ships Ruby on Rails and TypeScript features on a ticketing platform: submit guards while uploads are pending, responsive Markdown image sizing, and a modal preview, backed by TypeScript, Rails, and Playwright tests.",
+      "Software Engineer (remote contractor) at Megumi Soft Inc., Tokyo, Japan (December 2026 – present). Builds web application features in Ruby on Rails and TypeScript, backed by automated Rails and Playwright tests.",
     snippet: {
       id: "Software Engineer di Megumi Soft, Tokyo (remote, Des 2026–sekarang): Rails, TypeScript, Playwright",
       en: "Software Engineer at Megumi Soft, Tokyo (remote, Dec 2026–present): Rails, TypeScript, Playwright",
@@ -290,6 +290,25 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       type: "tab",
       tab: "experience",
       itemId: "megumi-soft",
+      label: { id: "Lihat Pengalaman", en: "View Experience", ja: "経歴を見る" },
+    },
+  },
+  {
+    id: "exp:upwork-substack",
+    facet: "experience",
+    title: "Freelance content migration for an Upwork client",
+    keywords: ["upwork", "freelance", "freelancer", "substack", "migrasi", "migration", "blog", "artikel", "510+", "testimoni", "testimonial", "review", "rating", "klien", "client", "nov 2026", "フリーランス"],
+    content:
+      "Freelance job on Upwork (November 16 to December 11, 2026): moved 510+ articles from a client's written blog archive to Substack, covering content extraction, formatting and import. The client rated the job 5.0 out of 5 and wrote: \"Done efficiently and thoroughly, I so appreciated how proactive Ridlo was. Cannot recommend highly enough!\" Upwork profile: https://www.upwork.com/freelancers/~015604b1e8365538d6.",
+    snippet: {
+      id: "Freelance Upwork (Nov-Des 2026): migrasi 510+ artikel ke Substack, rating 5.0",
+      en: "Upwork freelance (Nov-Dec 2026): 510+ articles migrated to Substack, rated 5.0",
+      ja: "Upworkフリーランス（2026年11〜12月）：510件以上の記事をSubstackへ移行、評価5.0",
+    },
+    action: {
+      type: "tab",
+      tab: "experience",
+      itemId: "upwork-substack",
       label: { id: "Lihat Pengalaman", en: "View Experience", ja: "経歴を見る" },
     },
   },

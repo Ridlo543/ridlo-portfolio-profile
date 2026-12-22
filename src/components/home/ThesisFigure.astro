@@ -4,6 +4,8 @@
 import { ui, defaultLang } from "../../i18n/ui";
 import { thesisUrl } from "../../i18n/content";
 
+// link: off where the page already links to the thesis right above the figure
+const { link = true } = Astro.props;
 const t = ui[defaultLang];
 const read = "101001011111111111101100111111111111111111101111";
 const pictures = [
@@ -16,7 +18,7 @@ const pictures = [
   <div class="grid grid-cols-2 gap-2">
     {pictures.map((p) => (
       <div class="thesis-picture">
-        <img src={p.src} alt={t[p.alt]} data-i18n-alt={p.alt} width="512" height="512" decoding="async" />
+        <img src={p.src} alt={t[p.alt]} data-i18n-alt={p.alt} width="512" height="512" loading="lazy" decoding="async" />
         <span class="thesis-label" data-i18n={p.label}>{t[p.label]}</span>
       </div>
     ))}
@@ -26,7 +28,7 @@ const pictures = [
   </div>
   <figcaption>
     <span data-i18n="thesis.caption">{t["thesis.caption"]}</span>{" "}
-    <a href={thesisUrl} target="_blank" rel="noopener noreferrer" data-i18n="thesis.link">{t["thesis.link"]}</a>
+    {link && <a href={thesisUrl} target="_blank" rel="noopener noreferrer" data-i18n="thesis.link">{t["thesis.link"]}</a>}
   </figcaption>
 </figure>
 
@@ -94,7 +96,7 @@ const pictures = [
   }
   @media (min-width: 1024px) {
     .thesis-picture img {
-      height: clamp(96px, 21vh, 210px);
+      height: clamp(96px, 20vh, 210px);
     }
   }
   @media (min-width: 1024px) and (max-height: 839px) {
