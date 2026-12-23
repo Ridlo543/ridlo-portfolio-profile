@@ -154,7 +154,7 @@ const CONCEPT_RULES: Array<{ concept: string; patterns: RegExp[] }> = [
   {
     concept: "__c_project",
     patterns: [
-      /\b(proyek|project\w*|porto\w*|portfolio|aplikasi|app\w*|sistem|system|produk|product|demo|repo\w*|github|ainystudy|ainy\s*study|docextract|doc\s*extract|stunby|recycle|share\s*task|laundry|unitip|air\s*quality|news|turing|karaoke)\b/i,
+      /\b(proyek|project\w*|porto\w*|portfolio|aplikasi|app\w*|sistem|system|produk|product|demo|repo\w*|github|verifova|ainystudy|ainy\s*study|docextract|doc\s*extract|stunby|recycle|share\s*task|laundry|unitip|air\s*quality|news|turing|karaoke)\b/i,
       /(プロジェクト|実績|開発|アプリ)/,
     ],
   },

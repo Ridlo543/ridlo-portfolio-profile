@@ -46,7 +46,7 @@ const COREFERENCE_PATTERN =
   /\b(itu|tersebut|tadi|disana|di\s*sana|nya|detailnya|linknya|stacknya|databasenya|that|there|it|its|they|them|those|more\s+details|how\s+long|what\s+stack|which\s+database)\b|(それ|そこ|その)/i;
 
 const PORTFOLIO_ANCHOR_PATTERN =
-  /\b(ridlo|neo\s*edukasi|neoedukasi|ainystudy|ainy\s*study|docextract|latent|watermark|stunby|bangkit|uns|sebelas\s*maret|fatisda|dicoding|alibaba|cisco|ccna|coursera|progate|idcamp|recycle|share\s*task|laundry|unitip|turing|karaoke|portofolio|portfolio|cv|resume|skripsi|thesis|ipk|gpa|asdos|sertifikat|kredensial|pengalaman|proyek|project|skill|keahlian|kontak|email|github|linkedin|remote|visa|relokasi|asisten|assistant|kamu\s+siapa|siapa\s+kamu|who\s+are\s+you|what\s+can\s+you\s+do|bisa\s+bantu\s+apa)\b|(大学|経歴|資格|スキル|プロジェクト|ポートフォリオ|あなたは誰|何ができる)/i;
+  /\b(ridlo|neo\s*edukasi|neoedukasi|verifova|ainystudy|ainy\s*study|docextract|latent|watermark|stunby|bangkit|uns|sebelas\s*maret|fatisda|dicoding|alibaba|cisco|ccna|coursera|progate|idcamp|recycle|share\s*task|laundry|unitip|turing|karaoke|portofolio|portfolio|cv|resume|skripsi|thesis|ipk|gpa|asdos|sertifikat|kredensial|pengalaman|proyek|project|skill|keahlian|kontak|email|github|linkedin|remote|visa|relokasi|asisten|assistant|kamu\s+siapa|siapa\s+kamu|who\s+are\s+you|what\s+can\s+you\s+do|bisa\s+bantu\s+apa)\b|(大学|経歴|資格|スキル|プロジェクト|ポートフォリオ|あなたは誰|何ができる)/i;
 function countTerms(tokens: string[]): Map<string, number> {
   const tf = new Map<string, number>();
   for (const t of tokens) {

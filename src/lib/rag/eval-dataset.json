@@ -63,6 +63,13 @@
     "inScope": true
   },
   {
+    "id": "q30-verifova",
+    "query": "Verifova itu apa dan dibuat pakai apa?",
+    "expectedIds": ["proj:verifova"],
+    "expectedFacets": ["project"],
+    "inScope": true
+  },
+  {
     "id": "q07-docextract-eval",
     "query": "Bagaimana akurasi DocExtract pada struk CORD dan Faktur Pajak Coretax?",
     "expectedIds": ["proj:docextract"],

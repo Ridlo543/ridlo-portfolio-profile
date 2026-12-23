@@ -110,6 +110,71 @@ export const bilingualProjects: BilingualProject[] = [
     ],
   },
   {
+    id: "verifova",
+    title: "Verifova: Contractor Contact Lists",
+    year: { id: "2026", en: "2026", ja: "2026年" },
+    visualLabel: { id: "Live / Data", en: "Live product / Data", ja: "公開プロダクト / データ" },
+    description: {
+      id: "Saya buat dan rilis sendiri: situs penjual daftar kontak kontraktor berizin di Virginia, AS. Pembeli memilih bidang dan wilayah, lalu langsung melihat jumlah baris dan harganya.",
+      en: "I built and launched this site myself. It sells contact lists of licensed contractors in Virginia, USA. Buyers pick a trade and region and see the row count and price right away.",
+      ja: "個人で開発・公開した、米国バージニア州の有資格工事業者の連絡先リスト販売サイト。業種と地域を選ぶと、件数と価格がすぐに表示される。",
+    },
+    impact: {
+      id: [
+        "Pipeline Python mengolah daftar izin resmi berisi 10.000+ usaha HVAC, listrik, dan ledeng menjadi 5.500+ email terverifikasi dan 5.000+ nomor telepon.",
+        "Nomor telepon hanya masuk kalau ada bukti yang mengikatnya ke usaha itu, dan tiap baris mencantumkan dasar pencocokannya. Data yang tidak ketemu dibiarkan kosong.",
+        "API Go dengan SQLite untuk katalog dan PostgreSQL untuk pesanan, halaman React yang di-prerender, peta interaktif 9 wilayah, file CSV untuk pembeli, dan dashboard admin.",
+        "Setiap push menjalankan tes Go, TypeScript, dan Python sebelum deploy. Kalau versi baru gagal menyala, versi sebelumnya dipasang lagi.",
+      ],
+      en: [
+        "A Python pipeline turns the state's license list of 10,000+ HVAC, electrical and plumbing businesses into 5,500+ verified emails and 5,000+ phone numbers.",
+        "A phone number is added only when evidence ties it to that business, and each row names the rule that matched it. Details that were not found stay empty.",
+        "A Go API with SQLite for the catalog and PostgreSQL for orders, prerendered React pages, an interactive map of 9 regions, CSV files for buyers and an admin dashboard.",
+        "Every push runs the Go, TypeScript and Python checks before it deploys. If the new version does not start, the previous one comes back.",
+      ],
+      ja: [
+        "Pythonパイプラインで、空調・電気・配管の10,000社以上を収録した州の公式ライセンス一覧から、確認済みメール5,500件以上と電話番号5,000件以上を整備。",
+        "電話番号は該当業者のものと裏付けが取れた場合のみ収録し、照合の根拠を各行に記載。見つからない項目は空欄のまま。",
+        "カタログにSQLite、注文にPostgreSQLを使うGo製API、プリレンダリングしたReactページ、9地域のインタラクティブマップ、購入者向けCSVファイル、管理ダッシュボードを実装。",
+        "プッシュごとにGo・TypeScript・Pythonのチェックを通してからデプロイし、新バージョンが起動しなければ直前のバージョンに自動で戻す。",
+      ],
+    },
+    technologies: ["Go", "React", "TypeScript", "PostgreSQL", "SQLite", "Python", "Docker"],
+    categories: ["web", "data-ml"],
+    accent: "#1f4bff",
+    featured: true,
+    privateCase: false,
+    images: [
+      {
+        name: "verifova_home",
+        width: 1600,
+        height: 895,
+        alt: {
+          id: "Halaman depan Verifova: pilihan bidang dan wilayah, harga, dan peta Virginia dengan titik cahaya untuk tiap usaha",
+          en: "The Verifova home page: trade and region picker, price, and a map of Virginia with a light for each business",
+          ja: "Verifova のトップページ：業種と地域の選択、価格、各業者を光の点で示したバージニア州の地図",
+        },
+      },
+      {
+        name: "verifova_list",
+        width: 1600,
+        height: 849,
+        alt: {
+          id: "Halaman daftar HVAC Northern Virginia di Verifova dengan filter, contoh baris yang kontaknya disamarkan, dan harga",
+          en: "The Verifova list page for HVAC in Northern Virginia, with filters, sample rows with masked contacts, and the price",
+          ja: "Verifova の北バージニア空調業者リスト画面：絞り込み、連絡先を伏せたサンプル行、価格",
+        },
+      },
+    ],
+    links: [
+      {
+        label: { id: "Buka", en: "Open", ja: "サイトを開く" },
+        href: "https://verifova.com/",
+        type: "demo",
+      },
+    ],
+  },
+  {
     id: "ainystudy",
     title: "AinyStudy: Adaptive AI Language Learning",
     year: { id: "2026", en: "2026", ja: "2026年" },

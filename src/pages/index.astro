@@ -20,7 +20,7 @@ const t = ui[defaultLang];
 const lang = defaultLang;
 
 // Neo Edukasi shows the tutor job board (its second picture): the working product says more than its landing page.
-const [leadProject, ...otherFeatured] = bilingualProjects.slice(0, 4);
+const [leadProject, secondProject, ...otherFeatured] = bilingualProjects.slice(0, 5);
 // Four certificates that say the most about the work, in this order.
 const featuredTitles = [
   "Alibaba Cloud Certified Developers",
@@ -207,6 +207,7 @@ const tabs = [
         <div class="mx-auto max-w-[68rem]">
           <div id="tab-panel-projects">
             <FeaturedProject project={leadProject} shot={1} lead />
+            <FeaturedProject project={secondProject} shot={0} lead />
             <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               {otherFeatured.map((project) => <FeaturedProject project={project} shot={0} />)}
             </div>
